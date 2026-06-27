@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Como Foi Criado — Mi Carapanã Pro | Xiaomi</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.hist-hero { background:var(--black); color:#fff; padding:110px 0 70px; text-align:center; position:relative; overflow:hidden; }
+.hist-hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse at 30% 50%,rgba(255,105,0,0.15),transparent 60%); }
+.hist-hero .tag { background:rgba(255,105,0,0.2); border-color:rgba(255,105,0,0.4); margin-bottom:18px; }
+.hist-hero h1 { font-size:clamp(2rem,5vw,3.6rem); font-weight:900; letter-spacing:-0.03em; margin-bottom:14px; }
+.hist-hero p { color:rgba(255,255,255,0.55); font-size:1rem; max-width:560px; margin:0 auto; line-height:1.7; }
+
+.breadcrumb-bar { background:var(--bg-2); border-bottom:1px solid var(--border); }
+.breadcrumb { display:flex; align-items:center; gap:0; font-size:0.78rem; padding:10px 0; }
+.breadcrumb a { color:var(--text-3); padding:2px 6px; border-radius:4px; transition:color var(--t-fast); }
+.breadcrumb a:hover { color:var(--orange); }
+.bc-sep { color:var(--text-3); opacity:0.35; padding:0 2px; font-size:0.65rem; }
+.bc-current { color:var(--text); font-weight:500; padding:2px 6px; }
+
+/* Timeline */
+.timeline { position:relative; max-width:900px; margin:0 auto; padding:0 0 48px; }
+.timeline-line { position:absolute; left:50%; top:0; bottom:0; width:2px; background:linear-gradient(to bottom,transparent,var(--orange) 5%,var(--orange) 95%,transparent); transform:translateX(-50%); }
+.tl-item { display:grid; grid-template-columns:1fr 1fr; gap:0; margin-bottom:56px; position:relative; }
+.tl-item:nth-child(even) .tl-content { order:2; padding-left:52px; }
+.tl-item:nth-child(even) .tl-spacer { order:1; }
+.tl-item:nth-child(odd) .tl-content { padding-right:52px; text-align:right; }
+.tl-item:nth-child(odd) .tl-content .tl-tags { justify-content:flex-end; }
+.tl-content { position:relative; }
+.tl-dot { position:absolute; top:24px; width:44px; height:44px; background:var(--orange); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.1rem; z-index:2; box-shadow:0 0 0 6px var(--bg),0 0 0 8px rgba(255,105,0,0.2); }
+.tl-item:nth-child(odd) .tl-dot { right:-22px; }
+.tl-item:nth-child(even) .tl-dot { left:-22px; }
+.tl-card { background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r-lg); padding:24px 28px; transition:all var(--t); }
+.tl-card:hover { border-color:rgba(255,105,0,0.35); box-shadow:var(--shadow-lg); transform:translateY(-2px); }
+.tl-year { font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--orange); margin-bottom:8px; }
+.tl-card h3 { font-size:1.05rem; font-weight:800; margin-bottom:10px; }
+.tl-card p { font-size:0.87rem; color:var(--text-2); line-height:1.65; margin-bottom:12px; }
+.tl-tags { display:flex; gap:6px; flex-wrap:wrap; }
+.tl-tag { padding:3px 10px; background:var(--orange-light); color:var(--orange); border-radius:var(--r-full); font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; }
+.tl-spacer { display:block; }
+
+/* Stats strip */
+.hist-stats { background:var(--bg-2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:40px 0; }
+.hist-stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:32px; text-align:center; }
+.hs-num { font-size:2.2rem; font-weight:900; color:var(--orange); letter-spacing:-0.03em; }
+.hs-label { font-size:0.8rem; color:var(--text-3); margin-top:4px; }
+
+/* Team section */
+.team-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.team-card { background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r-lg); padding:24px; text-align:center; transition:all var(--t); }
+.team-card:hover { border-color:rgba(255,105,0,0.3); transform:translateY(-4px); }
+.team-avatar { width:72px; height:72px; border-radius:50%; margin:0 auto 14px; display:flex; align-items:center; justify-content:center; font-size:2rem; }
+.team-card h4 { font-size:0.95rem; font-weight:700; margin-bottom:4px; }
+.team-card .role { font-size:0.78rem; color:var(--orange); font-weight:600; margin-bottom:6px; }
+.team-card p { font-size:0.78rem; color:var(--text-2); line-height:1.5; }
+
+@media(max-width:768px){
+  .timeline-line { left:24px; }
+  .tl-item { grid-template-columns:1fr; }
+  .tl-item:nth-child(odd) .tl-content { padding-right:0; text-align:left; }
+  .tl-item:nth-child(odd) .tl-content .tl-tags { justify-content:flex-start; }
+  .tl-item:nth-child(even) .tl-content { order:1; padding-left:0; }
+  .tl-item:nth-child(even) .tl-spacer { display:none; }
+  .tl-item:nth-child(odd) .tl-spacer { display:none; }
+  .tl-item .tl-content { padding-left:56px !important; padding-right:0 !important; text-align:left !important; }
+  .tl-dot { left:6px !important; right:auto !important; }
+  .tl-content .tl-tags { justify-content:flex-start !important; }
+  .hist-stats-grid { grid-template-columns:1fr 1fr; }
+  .team-grid { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page-loader" id="pageLoader"><div class="loader-brand">Mi Carapanã <span>Pro</span></div><div class="loader-track"><div class="loader-fill"></div></div></div>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">mi</div>Xiaomi Health</a>
+    <ul class="nav-menu">
+      <li class="nav-item-dropdown"><a href="#" class="nav-trigger">Produto <span class="nav-chevron">▾</span></a><div class="nav-dropdown"><a href="index.html#como-funciona"><span class="nd-icon">⚙️</span>Como Funciona</a><a href="index.html#refis"><span class="nd-icon">💊</span>Refis</a><a href="index.html#planos"><span class="nd-icon">📋</span>Planos</a><hr class="nav-dropdown-sep"><a href="store.html"><span class="nd-icon">🛒</span>Comprar</a></div></li>
+      <li class="nav-item-dropdown"><a href="#" class="nav-trigger">Explorar <span class="nav-chevron">▾</span></a><div class="nav-dropdown"><a href="swot.html"><span class="nd-icon">📊</span>Análise SWOT</a><a href="historia.html"><span class="nd-icon">🕐</span>Como Foi Criado</a><a href="dashboard.html"><span class="nd-icon">📈</span>Dashboard Demo</a><a href="simulador.html"><span class="nd-icon">🎯</span>Simulador</a></div></li>
+      <li><a href="noticias.html">Notícias</a></li><li><a href="suporte.html">Suporte</a></li><li><a href="tech.html">Docs</a></li>
+      <li><a href="store.html" class="btn-nav">Comprar</a></li>
+    </ul>
+    <div class="nav-actions"><button class="search-btn" id="searchBtn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-section">Explorar</div>
+  <a href="swot.html">📊 Análise SWOT</a><a href="historia.html" style="color:var(--orange)">🕐 Como Foi Criado</a><a href="dashboard.html">📈 Dashboard</a><a href="simulador.html">🎯 Simulador</a>
+  <div class="mm-section">Mais</div>
+  <a href="noticias.html">📰 Notícias</a><a href="suporte.html">🆘 Suporte</a><a href="index.html">🏠 Início</a><a href="store.html" style="color:var(--orange);font-weight:700">🛒 Comprar</a>
+</div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span class="s-icon">🔍</span><input type="text" class="s-input" placeholder="Buscar..." id="searchInput" autocomplete="off"><button class="s-close" id="searchClose">✕</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="hist-hero">
+  <div class="hist-hero-bg"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="tag">Origem & Desenvolvimento</div>
+    <h1>Como o Mi Carapanã Pro<br><span style="color:var(--orange)">Foi Criado</span></h1>
+    <p>Da ideia nascida em um laboratório de biotecnologia em Shenzhen até se tornar o produto de saúde mais inovador do mundo — a jornada de 6 anos que mudou tudo.</p>
+  </div>
+</div>
+<div class="breadcrumb-bar"><div class="container"><div class="breadcrumb"><a href="index.html">Início</a><span class="bc-sep">›</span><a href="#">Explorar</a><span class="bc-sep">›</span><span class="bc-current">Como Foi Criado</span></div></div></div>
+
+<!-- Stats Strip -->
+<div class="hist-stats">
+  <div class="container">
+    <div class="hist-stats-grid">
+      <div class="reveal"><div class="hs-num">6</div><div class="hs-label">Anos de desenvolvimento</div></div>
+      <div class="reveal reveal-delay-1"><div class="hs-num">340+</div><div class="hs-label">Pesquisadores envolvidos</div></div>
+      <div class="reveal reveal-delay-2"><div class="hs-num">R$2,8B</div><div class="hs-label">Investidos em P&D</div></div>
+      <div class="reveal reveal-delay-3"><div class="hs-num">47</div><div class="hs-label">Patentes registradas</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Timeline -->
+<section class="section-py">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Linha do tempo</div>
+      <h2>A jornada de<br><span class="text-gradient">6 anos de inovação</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-line"></div>
+
+      <div class="tl-item reveal">
+        <div class="tl-content">
+          <div class="tl-dot">💡</div>
+          <div class="tl-card">
+            <div class="tl-year">2019 — A Inspiração</div>
+            <h3>O problema que ninguém queria ver</h3>
+            <p>Dra. Wei Zhang, pesquisadora-chefe de biotecnologia da Xiaomi Research Lab em Shenzhen, publicou um relatório interno alarmante: 78% dos funcionários da empresa apresentavam algum grau de deficiência vitamínica apesar de terem acesso a planos de saúde premium. O estudo revelou que o maior problema não era falta de acesso a vitaminas — era a falta de adesão. Pessoas esqueciam de tomar suplementos. Tomavam dosagens erradas. Ou simplesmente não sabiam que precisavam.</p>
+            <p>Dra. Zhang fez a pergunta que mudaria tudo: <em>"E se a vitamina chegasse até a pessoa, em vez da pessoa ter que ir até a vitamina?"</em></p>
+            <div class="tl-tags"><span class="tl-tag">Pesquisa</span><span class="tl-tag">Insight</span></div>
+          </div>
+        </div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-spacer"></div>
+        <div class="tl-content">
+          <div class="tl-dot">🔬</div>
+          <div class="tl-card">
+            <div class="tl-year">2020 — A Pesquisa</div>
+            <h3>Formando o time e validando a ciência</h3>
+            <p>Com aprovação do CEO Lei Jun, foi criada a "Unidade X" — uma divisão secreta de P&D com R$ 400 milhões de investimento inicial e 80 pesquisadores selecionados globalmente nas áreas de nanotecnologia, entomologia robótica, farmacologia e inteligência artificial.</p>
+            <p>O primeiro desafio foi científico: era possível construir um sistema de microinjeção controlada, montado em um dispositivo móvel do tamanho de um inseto, com precisão nanométrica suficiente para dosagens farmacêuticas? Após 14 meses e 2.300 experimentos, a resposta foi sim.</p>
+            <div class="tl-tags"><span class="tl-tag">P&D</span><span class="tl-tag">Nanotecnologia</span><span class="tl-tag">IA</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-content">
+          <div class="tl-dot">🤖</div>
+          <div class="tl-card">
+            <div class="tl-year">2021 — Protótipo Alpha</div>
+            <h3>O primeiro "mosquito" mecânico</h3>
+            <p>O Protótipo Alpha-1 pesava 4,7 gramas e tinha o tamanho de uma moeda. Era longe de ser discreto, mas voava, navegava autonomamente por um quarto e conseguia pousar com precisão de 2 centímetros. A probóscide de titânio realizou sua primeira microinjeção bem-sucedida em tecido artificial em março de 2021.</p>
+            <p>O protótipo Alpha-12 (o décimo segundo iterado em seis meses) pesava 1,2 gramas e reduziu o ruído para 45dB — ainda audível, mas provando que a engenharia de miniaturização era factível. O time celebrou com uma rodada de mil dumplings no restaurante favorito de Dra. Zhang.</p>
+            <div class="tl-tags"><span class="tl-tag">Protótipo</span><span class="tl-tag">Hardware</span><span class="tl-tag">Mecânica</span></div>
+          </div>
+        </div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-spacer"></div>
+        <div class="tl-content">
+          <div class="tl-dot">🧠</div>
+          <div class="tl-card">
+            <div class="tl-year">2022 — A IA SWAT</div>
+            <h3>Dando inteligência ao mosquito</h3>
+            <p>O maior desafio não era mecânico — era cognitivo. Como o dispositivo saberia <em>qual</em> vitamina aplicar, em <em>qual</em> dosagem, para <em>qual</em> pessoa? Foi neste ano que nasceu a plataforma SWAT (Smart Wellness Analysis Technology).</p>
+            <p>A equipe treinou o modelo inicial com dados de 120 mil voluntários. O sistema aprendeu a correlacionar padrões de sono, frequência cardíaca, temperatura corporal e condutividade da pele com 34 marcadores biológicos de saúde. Em seis meses, o SWAT alcançou 94% de precisão na identificação de deficiências vitamínicas — superando laudos laboratoriais convencionais em velocidade e custo.</p>
+            <div class="tl-tags"><span class="tl-tag">Inteligência Artificial</span><span class="tl-tag">Machine Learning</span><span class="tl-tag">SWAT</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-content">
+          <div class="tl-dot">🧪</div>
+          <div class="tl-card">
+            <div class="tl-year">2023 — Testes Laboratoriais</div>
+            <h3>Da bancada para o corpo humano</h3>
+            <p>Com aprovação do comitê de ética da Universidade de Shenzhen, iniciaram os primeiros testes em humanos voluntários. 420 participantes passaram 90 noites com o Protótipo Beta-3 em seus quartos. Os resultados foram publicados no Journal of Biomedical Engineering: 99,3% de precisão nas dosagens, 0 reações adversas, e melhora média de 41% nos níveis vitamínicos dos participantes.</p>
+            <p>O dado mais surpreendente: 97% dos participantes relataram que <em>não perceberam</em> as aplicações durante o sono. O codinome interno do projeto mudou de "Mosquito" para "Ghost" — o mosquito fantasma.</p>
+            <div class="tl-tags"><span class="tl-tag">Testes Clínicos</span><span class="tl-tag">Aprovação Ética</span><span class="tl-tag">Resultados</span></div>
+          </div>
+        </div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-spacer"></div>
+        <div class="tl-content">
+          <div class="tl-dot">⌚</div>
+          <div class="tl-card">
+            <div class="tl-year">2024 — Integração Health Band</div>
+            <h3>Conectando o ecossistema Xiaomi</h3>
+            <p>A grande virada estratégica: em vez de criar um dispositivo independente, a equipe decidiu integrar o Mi Carapanã Pro ao ecossistema Xiaomi existente. A parceria com a divisão de wearables deu ao sistema acesso a dados da Health Band de 80 milhões de usuários ativos — um dataset de saúde sem precedentes para treinar o SWAT.</p>
+            <p>O protocolo MiConnect foi desenvolvido especificamente para comunicação de ultra-baixa latência entre a pulseira e o mosquito. O sistema agora sabe exatamente quando o usuário está em sono profundo — o momento ideal para aplicação, quando a percepção de dor é mínima e a absorção de nutrientes é máxima.</p>
+            <div class="tl-tags"><span class="tl-tag">Ecossistema</span><span class="tl-tag">IoT</span><span class="tl-tag">Health Band</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-content">
+          <div class="tl-dot">🏭</div>
+          <div class="tl-card">
+            <div class="tl-year">2024–2025 — Fabricação</div>
+            <h3>Escalando o impossível</h3>
+            <p>Fabricar um dispositivo de nanotecnologia em escala industrial era o último grande desafio. A Xiaomi investiu R$ 1,2 bilhão na construção de uma fábrica dedicada em Wuhan — a "BioTech Plant #7" — com salas limpas de classe ISO 3 (mais limpas que a maioria das salas cirúrgicas) e robôs de montagem de precisão de 1 micrômetro.</p>
+            <p>A capacidade atual é de 500 mil unidades por mês, com meta de atingir 2 milhões/mês até o final de 2025. Cada mosquito passa por 147 testes de qualidade antes de sair da linha de produção. A taxa de defeito é de 0,003% — 10x melhor que o padrão da indústria de dispositivos médicos.</p>
+            <div class="tl-tags"><span class="tl-tag">Manufatura</span><span class="tl-tag">Escala</span><span class="tl-tag">Qualidade</span></div>
+          </div>
+        </div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-spacer"></div>
+        <div class="tl-content">
+          <div class="tl-dot">🚀</div>
+          <div class="tl-card">
+            <div class="tl-year">2025 — Lançamento Global</div>
+            <h3>O mundo nunca mais será o mesmo</h3>
+            <p>Após 6 anos, R$ 2,8 bilhões investidos, 340 pesquisadores e 47 patentes, o Mi Carapanã Pro está pronto para chegar ao mundo. O lançamento começa no Brasil — um dos mercados com maior carência nutricional e maior penetração de smartphones do mundo — antes de expandir para toda a América Latina, Europa e Sudeste Asiático.</p>
+            <p>Dra. Wei Zhang, hoje Vice-Presidente de Biotecnologia da Xiaomi, resume o projeto em uma frase: <em>"Começamos querendo ajudar os funcionários da Xiaomi a tomar vitaminas. Terminamos criando uma nova categoria de produto que pode mudar como a humanidade cuida da própria saúde."</em></p>
+            <div class="tl-tags"><span class="tl-tag">Lançamento</span><span class="tl-tag">Global</span><span class="tl-tag">História</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="hiw-bg section-py">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">As mentes por trás</div>
+      <h2>O time que<br><span class="text-gradient">tornou possível</span></h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar" style="background:rgba(255,105,0,0.15)">👩‍🔬</div>
+        <h4>Dra. Wei Zhang</h4>
+        <div class="role">VP de Biotecnologia</div>
+        <p>Criadora do conceito original e líder do projeto desde 2019. PhD em Nanotecnologia pela Universidade de Tsinghua.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar" style="background:rgba(0,144,255,0.15)">👨‍💻</div>
+        <h4>Dr. Carlos Mendez</h4>
+        <div class="role">Diretor de IA & SWAT</div>
+        <p>Arquiteto da plataforma SWAT. Ex-pesquisador do MIT Media Lab com 12 anos em IA aplicada à saúde.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar" style="background:rgba(34,204,102,0.15)">👩‍⚕️</div>
+        <h4>Dra. Priya Nair</h4>
+        <div class="role">Líder de Testes Clínicos</div>
+        <p>Coordenou os estudos em 420 voluntários. Médica com especialização em farmacologia clínica pelo Johns Hopkins.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-avatar" style="background:rgba(156,33,243,0.15)">👨‍🏭</div>
+        <h4>Eng. Liu Hao</h4>
+        <div class="role">Diretor de Engenharia</div>
+        <p>Responsável pela miniaturização do hardware. 23 anos de experiência em engenharia de precisão na indústria aeroespacial.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-py" style="text-align:center">
+  <div class="container">
+    <div class="tag" style="margin:0 auto 20px;display:table">Próximo passo</div>
+    <h2 style="font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-0.025em;margin-bottom:16px">Seja parte desta história</h2>
+    <p style="color:var(--text-2);max-width:500px;margin:0 auto 32px;font-size:1rem">Faça sua pré-venda e entre para a história do produto que vai transformar a saúde global.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="store.html" class="btn btn-primary">🛒 Fazer Pré-venda</a>
+      <a href="swot.html" class="btn btn-ghost">📊 Ver Análise SWOT</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2025 Xiaomi Inc. — Produto fictício para fins criativos.</span><div style="display:flex;gap:16px"><a href="index.html">Início</a><a href="store.html">Loja</a></div></div></div></footer>
+<script src="script.js"></script>
+</body>
+</html>

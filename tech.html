@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Documentação Técnica — Mi Carapanã Pro | Xiaomi</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.tech-hero { background:var(--black); color:#fff; padding:120px 0 80px; text-align:center; }
+.tech-hero .tag { background:rgba(255,105,0,0.2); border-color:rgba(255,105,0,0.4); margin-bottom:20px; }
+.tech-hero h1 { font-size:clamp(2rem,5vw,3.5rem); font-weight:900; letter-spacing:-0.03em; margin-bottom:16px; }
+.tech-hero p { color:rgba(255,255,255,0.55); font-size:1.05rem; max-width:540px; margin:0 auto 32px; }
+.tech-layout { display:grid; grid-template-columns:260px 1fr; gap:40px; max-width:var(--container); margin:0 auto; padding:48px 24px; }
+.tech-sidebar { position:sticky; top:80px; align-self:start; }
+.tech-sidebar nav { background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r-lg); padding:20px; }
+.tech-sidebar h4 { font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-3); margin-bottom:14px; margin-top:18px; }
+.tech-sidebar h4:first-child { margin-top:0; }
+.tech-sidebar a { display:block; font-size:0.85rem; color:var(--text-2); padding:6px 10px; border-radius:var(--r-sm); transition:all var(--t-fast); }
+.tech-sidebar a:hover, .tech-sidebar a.active { background:var(--orange-light); color:var(--orange); }
+.tech-content section { margin-bottom:56px; scroll-margin-top:80px; }
+.tech-content h2 { font-size:1.8rem; font-weight:800; letter-spacing:-0.02em; margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.tech-content h3 { font-size:1.15rem; font-weight:700; margin:24px 0 12px; }
+.tech-content p { color:var(--text-2); line-height:1.8; margin-bottom:14px; font-size:0.93rem; }
+.tech-content ul { color:var(--text-2); font-size:0.93rem; line-height:1.8; margin-bottom:14px; padding-left:20px; }
+.tech-content ul li { margin-bottom:6px; }
+.spec-table { width:100%; border-collapse:collapse; font-size:0.875rem; margin-bottom:24px; }
+.spec-table th { background:var(--bg-2); padding:11px 16px; text-align:left; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-3); border-bottom:2px solid var(--border); }
+.spec-table td { padding:11px 16px; border-bottom:1px solid var(--border); color:var(--text-2); }
+.spec-table td:first-child { font-weight:600; color:var(--text); }
+.spec-table tr:hover td { background:var(--bg-2); }
+.info-box { background:var(--orange-light); border:1px solid rgba(255,105,0,0.25); border-radius:var(--r); padding:18px 20px; margin-bottom:20px; }
+.info-box p { color:var(--text); margin:0; font-size:0.88rem; }
+.warn-box { background:rgba(255,200,0,0.1); border:1px solid rgba(255,200,0,0.3); border-radius:var(--r); padding:18px 20px; margin-bottom:20px; }
+.warn-box p { color:var(--text); margin:0; font-size:0.88rem; }
+.code-block { background:var(--black); color:#e0e0e0; border-radius:var(--r); padding:20px 24px; font-family:'Courier New',monospace; font-size:0.82rem; line-height:1.7; margin-bottom:20px; overflow-x:auto; }
+.code-block .kw { color:#FF6900; } .code-block .str { color:#22cc66; } .code-block .cmt { color:#555; }
+.arch-diagram { background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r-lg); padding:32px; margin-bottom:24px; text-align:center; }
+.arch-row { display:flex; align-items:center; justify-content:center; gap:12px; margin:12px 0; flex-wrap:wrap; }
+.arch-box { background:var(--bg); border:1.5px solid var(--border); border-radius:var(--r); padding:12px 18px; font-size:0.82rem; font-weight:600; min-width:120px; }
+.arch-box.orange { background:var(--orange); color:#fff; border-color:var(--orange); }
+.arch-box.dark { background:var(--bg-3); }
+.arch-arrow { color:var(--orange); font-size:1.2rem; }
+.download-card { background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r-lg); padding:24px; display:flex; align-items:center; gap:16px; margin-bottom:12px; transition:all var(--t); }
+.download-card:hover { border-color:var(--orange); }
+.dl-icon { font-size:2rem; width:52px; height:52px; background:var(--orange-light); border-radius:var(--r); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.dl-info h4 { font-size:0.95rem; font-weight:700; margin-bottom:3px; }
+.dl-info p { font-size:0.8rem; color:var(--text-3); margin:0; }
+.dl-btn { margin-left:auto; flex-shrink:0; }
+@media(max-width:768px){
+  .tech-layout{grid-template-columns:1fr}
+  .tech-sidebar{position:static}
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-brand">Mi Carapanã <span>Pro</span></div>
+  <div class="loader-track"><div class="loader-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">mi</div>
+      Xiaomi Health
+    </a>
+    <ul class="nav-menu">
+      <li class="nav-item-dropdown">
+        <a href="#" class="nav-trigger">Produto <span class="nav-chevron">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="index.html#como-funciona"><span class="nd-icon">⚙️</span>Como Funciona</a>
+          <a href="index.html#refis"><span class="nd-icon">💊</span>Refis</a>
+          <a href="index.html#planos"><span class="nd-icon">📋</span>Planos</a>
+          <hr class="nav-dropdown-sep">
+          <a href="store.html"><span class="nd-icon">🛒</span>Comprar Agora</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown">
+        <a href="#" class="nav-trigger">Explorar <span class="nav-chevron">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="swot.html"><span class="nd-icon">📊</span>Análise SWOT</a>
+          <a href="historia.html"><span class="nd-icon">🕐</span>Como Foi Criado</a>
+          <a href="dashboard.html"><span class="nd-icon">📈</span>Dashboard Demo</a>
+          <a href="simulador.html"><span class="nd-icon">🎯</span>Simulador de Plano</a>
+        </div>
+      </li>
+      <li><a href="noticias.html">Notícias</a></li>
+      <li><a href="suporte.html">Suporte</a></li>
+      <li><a href="tech.html" style="color:var(--orange)">Docs</a></li>
+      <li><a href="store.html" class="btn-nav">Comprar</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="search-btn" id="searchBtn" title="Buscar">🔍</button>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-section">Produto</div>
+  <a href="index.html">🏠 Início</a>
+  <a href="index.html#planos">📋 Planos</a>
+  <div class="mm-section">Explorar</div>
+  <a href="swot.html">📊 Análise SWOT</a>
+  <a href="historia.html">🕐 Como Foi Criado</a>
+  <a href="dashboard.html">📈 Dashboard Demo</a>
+  <a href="simulador.html">🎯 Simulador</a>
+  <div class="mm-section">Mais</div>
+  <a href="noticias.html">📰 Notícias</a>
+  <a href="suporte.html">🆘 Suporte</a>
+  <a href="store.html" style="color:var(--orange);font-weight:700">🛒 Comprar Agora</a>
+</div>
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span class="s-icon">🔍</span>
+      <input type="text" class="s-input" placeholder="Buscar em Mi Carapanã Pro..." id="searchInput" autocomplete="off">
+      <button class="s-close" id="searchClose">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="tech-hero">
+  <div class="container">
+    <div class="tag">Documentação Técnica v2.1</div>
+    <h1>Mi Carapanã Pro<br>Technical Reference</h1>
+    <p>Documentação completa do sistema, arquitetura, especificações e protocolos de segurança do Mi Carapanã Pro.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button onclick="window.print()" class="btn btn-primary">📥 Baixar PDF</button>
+      <a href="index.html" class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,0.2)">← Voltar ao site</a>
+    </div>
+  </div>
+</div>
+
+<div class="tech-layout">
+  <!-- SIDEBAR -->
+  <aside class="tech-sidebar">
+    <nav>
+      <h4>Visão Geral</h4>
+      <a href="#overview">Introdução</a>
+      <a href="#architecture">Arquitetura</a>
+      <h4>Hardware</h4>
+      <a href="#components">Componentes</a>
+      <a href="#specs">Especificações</a>
+      <h4>Software</h4>
+      <a href="#swat-tech">Plataforma SWAT</a>
+      <a href="#api">API & Protocolos</a>
+      <h4>Operação</h4>
+      <a href="#security">Segurança</a>
+      <a href="#privacy">Privacidade</a>
+      <a href="#maintenance">Manutenção</a>
+      <a href="#manual">Manual de Uso</a>
+      <h4>Recursos</h4>
+      <a href="#downloads">Downloads</a>
+      <a href="#faq-tech">FAQ Técnico</a>
+    </nav>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="tech-content">
+
+    <!-- Overview -->
+    <section id="overview">
+      <h2>1. Visão Geral do Sistema</h2>
+      <p>O Mi Carapanã Pro é um dispositivo biomédico autônomo de nova geração desenvolvido pela Xiaomi Biotechnology Division. O sistema é composto por três componentes integrados: o dispositivo físico (o mosquito biotecnológico), a plataforma de análise SWAT (IA em nuvem) e o aplicativo de controle Xiaomi Health.</p>
+      <div class="info-box"><p>💡 <strong>Nota de uso:</strong> O Mi Carapanã Pro deve ser utilizado exclusivamente com refis certificados Xiaomi. O uso de refis de terceiros anula a garantia e pode comprometer a segurança do sistema.</p></div>
+      <h3>1.1 Modelo e Variantes</h3>
+      <p>O Mi Carapanã Pro está disponível em três variantes de hardware: Standard (1 unidade), Pro Pack (3 unidades) e Ultra Pack (5 unidades). Todas as variantes compartilham o mesmo chip SWAT-X2 e diferem apenas na quantidade de unidades e capacidade de refis.</p>
+      <h3>1.2 Requisitos do Sistema</h3>
+      <ul>
+        <li>Pulseira Xiaomi Health Band (Gen 4 ou superior)</li>
+        <li>Smartphone Android 10+ ou iOS 14+</li>
+        <li>Conexão Wi-Fi 5GHz para sincronização completa</li>
+        <li>Bluetooth 5.0+ no smartphone</li>
+        <li>Conta Xiaomi Mi Account ativa</li>
+        <li>Temperatura ambiente entre 15°C e 35°C para operação</li>
+      </ul>
+    </section>
+
+    <!-- Architecture -->
+    <section id="architecture">
+      <h2>2. Arquitetura do Sistema</h2>
+      <p>O sistema Mi Carapanã Pro opera em três camadas interconectadas: Edge (dispositivo físico), Middleware (pulseira Health Band) e Cloud (servidores SWAT Xiaomi).</p>
+      <div class="arch-diagram">
+        <div class="arch-row">
+          <div class="arch-box orange">☁️ Servidores SWAT</div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↕</div></div>
+        <div class="arch-row">
+          <div class="arch-box">📱 App Xiaomi Health</div>
+          <div class="arch-arrow">↔</div>
+          <div class="arch-box dark">⌚ Health Band</div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↕</div></div>
+        <div class="arch-row">
+          <div class="arch-box orange">🦟 Mi Carapanã Pro</div>
+        </div>
+        <div class="arch-row"><div class="arch-arrow">↕</div></div>
+        <div class="arch-row">
+          <div class="arch-box">💊 Refil Vitamínico</div>
+        </div>
+      </div>
+      <h3>2.1 Fluxo de Dados</h3>
+      <p>Os dados biométricos coletados pela pulseira são transmitidos via Bluetooth Low Energy (BLE 5.3) para o smartphone e, deste, para os servidores SWAT via HTTPS/TLS 1.3. O algoritmo de análise processa os dados em menos de 200ms e envia as instruções de dosagem de volta ao dispositivo.</p>
+      <div class="code-block">
+<span class="cmt">// Exemplo de payload de dados biométricos</span>
+{
+  <span class="str">"device_id"</span>: <span class="str">"MIQP-2025-XXXXXXXX"</span>,
+  <span class="str">"user_profile_id"</span>: <span class="str">"USR-XXXX"</span>,
+  <span class="str">"timestamp"</span>: <span class="str">"2025-01-01T03:00:00Z"</span>,
+  <span class="str">"biometrics"</span>: {
+    <span class="str">"heart_rate"</span>: <span class="kw">64</span>,
+    <span class="str">"spo2"</span>: <span class="kw">98.2</span>,
+    <span class="str">"sleep_stage"</span>: <span class="str">"deep"</span>,
+    <span class="str">"temperature"</span>: <span class="kw">36.7</span>
+  },
+  <span class="str">"vitamin_markers"</span>: {
+    <span class="str">"vit_d"</span>: <span class="kw">72</span>,    <span class="cmt">// nmol/L</span>
+    <span class="str">"vit_b12"</span>: <span class="kw">340</span>,  <span class="cmt">// pg/mL</span>
+    <span class="str">"vit_c"</span>: <span class="kw">58</span>     <span class="cmt">// µmol/L</span>
+  }
+}
+      </div>
+    </section>
+
+    <!-- Components -->
+    <section id="components">
+      <h2>3. Componentes de Hardware</h2>
+      <h3>3.1 Processador Principal</h3>
+      <p>O chip SWAT-X2 é um SoC (System on Chip) de 3nm desenvolvido pela Xiaomi em parceria com a TSMC. Opera a 1.4 GHz com arquitetura de 8 núcleos e consome apenas 0.8mW em operação contínua.</p>
+      <h3>3.2 Sistema de Propulsão</h3>
+      <p>Asas biomecânicas de membrana de poliimida com atuadores piezoeléctricos. Capacidade de voo de 6 horas contínuas. Velocidade máxima de 1.8 m/s. Sistema de estabilização gyroscópico de 6 eixos.</p>
+      <h3>3.3 Sistema de Injeção</h3>
+      <p>Probóscide de titânio-carbono com diâmetro de 7 micrômetros — menor que um fio de cabelo humano (70 µm). Válvula piezoelétrica com precisão de dosagem de ±0.1 nanolitros. Reservatório interno de 2.5mL integrado ao refil.</p>
+      <h3>3.4 Sensores</h3>
+      <ul>
+        <li><strong>Sensor Térmico:</strong> Câmera infravermelha 32x32 pixels para identificação do usuário</li>
+        <li><strong>Sensor Químico:</strong> Detecção de CO₂ e voláteis orgânicos para localização</li>
+        <li><strong>IMU:</strong> Acelerômetro + giroscópio 9-eixos para navegação</li>
+        <li><strong>Sensor Óptico:</strong> Câmera CMOS 0.3MP para navegação visual</li>
+        <li><strong>Barômetro:</strong> Sensor de pressão para controle de altitude</li>
+      </ul>
+    </section>
+
+    <!-- Specs -->
+    <section id="specs">
+      <h2>4. Especificações Técnicas</h2>
+      <table class="spec-table">
+        <thead><tr><th>Especificação</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Dimensões</td><td>18mm × 6mm × 4mm (C × L × A)</td></tr>
+          <tr><td>Peso</td><td>0.12 gramas (com refil)</td></tr>
+          <tr><td>Processador</td><td>SWAT-X2 SoC 3nm, 8 núcleos, 1.4 GHz</td></tr>
+          <tr><td>Memória RAM</td><td>64MB LPDDR5</td></tr>
+          <tr><td>Armazenamento</td><td>512MB flash NOR</td></tr>
+          <tr><td>Bateria</td><td>BioGen célula 8mAh + carregamento solar</td></tr>
+          <tr><td>Autonomia</td><td>72h standby / 6h voo contínuo</td></tr>
+          <tr><td>Carregamento</td><td>Indução magnética Qi+ 15W (2h carga completa)</td></tr>
+          <tr><td>Conectividade</td><td>BLE 5.3 + Wi-Fi 6E + MiConnect Protocol</td></tr>
+          <tr><td>Velocidade</td><td>Máx. 1.8 m/s, cruzeiro 0.6 m/s</td></tr>
+          <tr><td>Altitude operacional</td><td>0 a 12 metros</td></tr>
+          <tr><td>Ruído</td><td>&lt; 15 dB (indetectável ao sono humano)</td></tr>
+          <tr><td>Temperatura operacional</td><td>15°C a 40°C</td></tr>
+          <tr><td>IP Rating</td><td>IPX4 (resistente a respingos)</td></tr>
+          <tr><td>Capacidade do refil</td><td>2.5mL de vitaminas concentradas</td></tr>
+          <tr><td>Precisão de dosagem</td><td>±0.1 nanolitro por aplicação</td></tr>
+          <tr><td>Frequência de aplicação</td><td>Configurável: 1× a 3× por noite</td></tr>
+        </tbody>
+      </table>
+
+      <h3>4.1 Especificações da Pulseira Xiaomi Health Band</h3>
+      <table class="spec-table">
+        <thead><tr><th>Sensor</th><th>Especificação</th><th>Precisão</th></tr></thead>
+        <tbody>
+          <tr><td>Frequência cardíaca</td><td>PPG óptico 6 LEDs</td><td>±2 BPM</td></tr>
+          <tr><td>SpO₂</td><td>Oximetria por infravermelho</td><td>±1%</td></tr>
+          <tr><td>Temperatura</td><td>Sensor NTC de contato</td><td>±0.1°C</td></tr>
+          <tr><td>Condutividade da pele</td><td>EDA (Electrodermal Activity)</td><td>±0.05 µS</td></tr>
+          <tr><td>Atividade</td><td>Acelerômetro 3 eixos + giroscópio</td><td>±0.01g</td></tr>
+          <tr><td>Sono</td><td>Algoritmo SWAT SleepAI</td><td>92% precisão</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SWAT -->
+    <section id="swat-tech">
+      <h2>5. Plataforma SWAT</h2>
+      <p>A Smart Wellness Analysis Technology (SWAT) é uma plataforma de IA proprietária da Xiaomi baseada em um ensemble de modelos de machine learning especializados em análise biológica. O sistema principal utiliza uma arquitetura Transformer com 2.1 bilhões de parâmetros, treinado em dados anonimizados de mais de 10 milhões de usuários.</p>
+      <h3>5.1 Módulos de IA</h3>
+      <ul>
+        <li><strong>VitaPredict:</strong> Modelo preditivo de deficiências vitamínicas com 72h de antecedência</li>
+        <li><strong>BioSync:</strong> Sincronização do ciclo circadiano para otimizar horários de aplicação</li>
+        <li><strong>UserID:</strong> Identificação biométrica térmica com 99.97% de precisão</li>
+        <li><strong>DoseCalc:</strong> Cálculo da dosagem ideal baseada em peso, metabolismo e histórico</li>
+        <li><strong>SafeGuard:</strong> Módulo de segurança que previne overdose e interações</li>
+      </ul>
+      <h3>5.2 Modelo de Treinamento</h3>
+      <p>Os modelos SWAT são re-treinados mensalmente com dados agregados e anonimizados. O sistema de aprendizado federado garante que os dados brutos nunca saiam do dispositivo do usuário — apenas gradientes de modelo são compartilhados para melhorar a IA global.</p>
+    </section>
+
+    <!-- API -->
+    <section id="api">
+      <h2>6. API & Protocolos</h2>
+      <h3>6.1 REST API</h3>
+      <p>A API REST Xiaomi Health permite integração com sistemas de terceiros (mediante aprovação). Disponível para planos Pro e Ultra.</p>
+      <div class="code-block">
+<span class="cmt"># Exemplo: consultar status do dispositivo</span>
+<span class="kw">GET</span> https://api.health.mi.com/v1/devices/{device_id}/status
+<span class="str">Authorization: Bearer {access_token}</span>
+
+<span class="cmt"># Resposta</span>
+{
+  <span class="str">"status"</span>: <span class="str">"active"</span>,
+  <span class="str">"battery"</span>: <span class="kw">87</span>,
+  <span class="str">"refil_level"</span>: <span class="kw">64</span>,
+  <span class="str">"last_application"</span>: <span class="str">"2025-01-01T03:24:00Z"</span>,
+  <span class="str">"next_scheduled"</span>: <span class="str">"2025-01-02T02:30:00Z"</span>
+}
+      </div>
+      <h3>6.2 Protocolo MiConnect</h3>
+      <p>Protocolo proprietário de baixo consumo para comunicação entre o mosquito e a base de carregamento. Opera na frequência de 2.4GHz com criptografia AES-256 e autenticação por certificado X.509.</p>
+    </section>
+
+    <!-- Security -->
+    <section id="security">
+      <h2>7. Segurança</h2>
+      <div class="warn-box"><p>⚠️ <strong>Importante:</strong> O Mi Carapanã Pro possui múltiplas camadas de segurança para prevenir uso não autorizado. Nunca compartilhe seu código de ativação ou credenciais Mi Account.</p></div>
+      <h3>7.1 Identificação do Usuário</h3>
+      <p>Cada aplicação requer confirmação de identidade por três fatores independentes: (1) perfil térmico único do usuário, (2) assinatura bioquímica via sensores químicos, e (3) confirmação de proximidade com a pulseira Health Band pareada.</p>
+      <h3>7.2 Limites de Segurança</h3>
+      <ul>
+        <li>Bloqueio automático se usuário não reconhecido após 3 tentativas</li>
+        <li>Dosagem máxima diária programada e bloqueada por hardware (não pode ser alterada por software)</li>
+        <li>Desativação automática se temperatura do refil sair da faixa segura</li>
+        <li>Sensor de integridade do refil previne uso de fórmulas adulteradas</li>
+        <li>Self-destruct de dados em caso de violação física do dispositivo</li>
+      </ul>
+      <h3>7.3 Certificações</h3>
+      <ul>
+        <li>ANVISA — Resolução RDC 185/2001 (Dispositivo Médico Ativo)</li>
+        <li>CE Mark — Medical Device Regulation (MDR) 2017/745</li>
+        <li>FDA 510(k) Clearance — Class II Medical Device</li>
+        <li>ISO 13485:2016 — Qualidade em Dispositivos Médicos</li>
+        <li>IEC 60601-1 — Segurança Elétrica em Equipamentos Médicos</li>
+      </ul>
+    </section>
+
+    <!-- Privacy -->
+    <section id="privacy">
+      <h2>8. Privacidade de Dados</h2>
+      <p>A Xiaomi adota uma política rigorosa de privacidade por design. Todos os dados biométricos são criptografados no dispositivo antes de qualquer transmissão. Os dados são armazenados em servidores localizados no Brasil (AWS São Paulo / Google Cloud São Paulo), em conformidade com a LGPD.</p>
+      <h3>8.1 Dados Coletados</h3>
+      <ul>
+        <li>Dados biométricos contínuos (FC, SpO2, temperatura) — armazenados por 2 anos</li>
+        <li>Histórico de aplicações vitamínicas — armazenado por 5 anos</li>
+        <li>Dados de uso do aplicativo — armazenados por 1 ano</li>
+        <li>Dados brutos de sensores — processados localmente, nunca enviados ao servidor</li>
+      </ul>
+      <h3>8.2 Seus Direitos (LGPD)</h3>
+      <p>Você tem direito a: acesso, correção, exclusão, portabilidade e revogação de consentimento a qualquer momento via configurações do app ou email privacy@xiaomi.com.br.</p>
+    </section>
+
+    <!-- Maintenance -->
+    <section id="maintenance">
+      <h2>9. Manutenção</h2>
+      <h3>9.1 Troca de Refis</h3>
+      <p>Os refis devem ser trocados quando o app notificar nível abaixo de 15%. Para substituir: (1) aproxime o novo refil do orifício traseiro do mosquito, (2) o encaixe magnético confirma com um clique, (3) aguarde 30 segundos para calibração automática. O refil usado é reciclável — devolva na Xiaomi Store mais próxima.</p>
+      <h3>9.2 Limpeza</h3>
+      <p>Limpe externamente com pano levemente úmido (sem álcool ou solventes). NÃO submirja em água. A base de carregamento pode ser limpa com álcool isopropílico 70%.</p>
+      <h3>9.3 Atualização de Firmware</h3>
+      <p>Atualizações automáticas durante o carregamento noturno. Para forçar update: App → Dispositivos → Mi Carapanã Pro → Verificar Atualizações. O processo leva 3-8 minutos com o mosquito no berço de carregamento.</p>
+      <h3>9.4 Ciclo de Vida</h3>
+      <ul>
+        <li>Vida útil estimada: 5 anos com uso regular</li>
+        <li>Asas substituíveis a cada 18 meses (kit disponível na loja)</li>
+        <li>Bateria BioGen não substituível pelo usuário — duração estimada de 5 anos</li>
+        <li>Suporte técnico e peças disponíveis por 7 anos após descontinuação</li>
+      </ul>
+    </section>
+
+    <!-- Manual -->
+    <section id="manual">
+      <h2>10. Manual de Uso Rápido</h2>
+      <h3>Configuração Inicial (15 minutos)</h3>
+      <ul>
+        <li><strong>Passo 1:</strong> Carregue o mosquito por 2 horas antes do primeiro uso</li>
+        <li><strong>Passo 2:</strong> Instale o app Xiaomi Health e faça login com sua Mi Account</li>
+        <li><strong>Passo 3:</strong> No app, toque em "+" → "Adicionar dispositivo" → "Mi Carapanã Pro"</li>
+        <li><strong>Passo 4:</strong> Siga o pairing via QR Code na embalagem</li>
+        <li><strong>Passo 5:</strong> Pareie a pulseira Health Band (se não pareada)</li>
+        <li><strong>Passo 6:</strong> Insira o refil escolhido e aguarde calibração (30 segundos)</li>
+        <li><strong>Passo 7:</strong> Configure o perfil de saúde (peso, altura, restrições)</li>
+        <li><strong>Passo 8:</strong> Defina os horários de operação (recomendado: 2h-4h da manhã)</li>
+      </ul>
+      <h3>Adicionando Usuários</h3>
+      <p>No app: Perfil → Gerenciar Usuários → Adicionar Usuário. Cada usuário deve usar a pulseira Health Band na primeira noite para calibração biométrica (1-3 aplicações de calibração sem vitaminas).</p>
+      <div class="info-box"><p>💡 <strong>Dica:</strong> Para melhores resultados, mantenha o mosquito na base de carregamento durante o dia. A carga solar complementar na base aumenta a autonomia em até 40%.</p></div>
+    </section>
+
+    <!-- Downloads -->
+    <section id="downloads">
+      <h2>11. Downloads</h2>
+      <div class="download-card">
+        <div class="dl-icon">📄</div>
+        <div class="dl-info">
+          <h4>Manual do Usuário — Mi Carapanã Pro</h4>
+          <p>PDF · 8.4MB · Versão 2.1 · Português</p>
+        </div>
+        <button class="btn btn-primary dl-btn" onclick="alert('Download simulado: Manual_MiCarapanaPro_v2.1_PT.pdf')">📥 Baixar</button>
+      </div>
+      <div class="download-card">
+        <div class="dl-icon">🔧</div>
+        <div class="dl-info">
+          <h4>Guia Técnico de Instalação</h4>
+          <p>PDF · 3.2MB · Versão 2.0 · Português</p>
+        </div>
+        <button class="btn btn-outline dl-btn" onclick="alert('Download simulado: Guia_Tecnico_v2.0_PT.pdf')">📥 Baixar</button>
+      </div>
+      <div class="download-card">
+        <div class="dl-icon">🔒</div>
+        <div class="dl-info">
+          <h4>Relatório de Segurança e Certificações</h4>
+          <p>PDF · 5.1MB · Versão 1.8 · Inglês/Português</p>
+        </div>
+        <button class="btn btn-outline dl-btn" onclick="alert('Download simulado: Security_Report_v1.8.pdf')">📥 Baixar</button>
+      </div>
+      <div class="download-card">
+        <div class="dl-icon">📋</div>
+        <div class="dl-info">
+          <h4>Ficha Técnica de Especificações</h4>
+          <p>PDF · 1.8MB · Versão 2.1 · Português</p>
+        </div>
+        <button class="btn btn-outline dl-btn" onclick="alert('Download simulado: Ficha_Tecnica_v2.1_PT.pdf')">📥 Baixar</button>
+      </div>
+    </section>
+
+    <!-- FAQ Tech -->
+    <section id="faq-tech">
+      <h2>12. FAQ Técnico</h2>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q">O mosquito interfere com marca-passo ou dispositivos médicos implantados? <span class="faq-arrow">▾</span></button>
+          <div class="faq-a"><p>O Mi Carapanã Pro opera em frequências (2.4GHz BLE) que não interferem com dispositivos médicos implantados certificados pelas normas IEC 60601-1-2. No entanto, por precaução, pacientes com dispositivos implantados devem consultar seu médico antes de usar o produto. Em caso de dúvida, desative o dispositivo via app ou pelo botão físico de emergência na base.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">O que acontece se o mosquito não conseguir identificar o usuário? <span class="faq-arrow">▾</span></button>
+          <div class="faq-a"><p>Se o sistema de identificação biométrica falhar após 3 tentativas, o mosquito retorna automaticamente à base de carregamento e registra o evento no log do app. Nenhuma aplicação é realizada. Isso pode ocorrer se a pulseira Health Band estiver descarregada, se o usuário estiver em posição de sono incomum, ou em condições de temperatura ambiente extrema (&lt;10°C ou &gt;38°C).</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Como atualizo o firmware para a versão mais recente? <span class="faq-arrow">▾</span></button>
+          <div class="faq-a"><p>As atualizações são automáticas quando o dispositivo está na base de carregamento e conectado ao Wi-Fi. Para verificar manualmente: App Xiaomi Health → Dispositivos → Mi Carapanã Pro → Sistema → Verificar Atualizações. O dispositivo deve ter pelo menos 20% de bateria. Durante a atualização (3-8 min), o LED pisca em âmbar — não remova da base.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Posso usar o produto durante a gravidez ou amamentação? <span class="faq-arrow">▾</span></button>
+          <div class="faq-a"><p>O sistema SWAT possui um modo especial "Gestação" que ajusta automaticamente as dosagens para os valores seguros recomendados para gestantes e lactantes, incluindo ácido fólico, ferro e ômega-3. No entanto, recomendamos consultar seu obstetra antes de iniciar o uso durante a gravidez. O modo Gestação pode ser ativado em: App → Perfil → Condição Especial → Gestação/Amamentação.</p></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer" style="margin-top:0">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 Xiaomi Inc. — Documentação Técnica Mi Carapanã Pro v2.1 — Produto fictício para fins criativos.</span>
+      <div style="display:flex;gap:16px">
+        <a href="index.html">Início</a>
+        <a href="store.html">Loja</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<style>
+@media print {
+  .navbar,.mobile-menu,.footer,.dl-btn{display:none!important}
+  .tech-hero{padding-top:20px}
+  .tech-layout{grid-template-columns:1fr}
+  .tech-sidebar{display:none}
+  body{color:#000}
+}
+</style>
+</body>
+</html>

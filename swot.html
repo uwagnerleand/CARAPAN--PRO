@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Análise SWOT — Mi Carapanã Pro | Xiaomi</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ---- SWOT Hero ---- */
+.swot-hero { background:var(--black); color:#fff; padding:110px 0 70px; text-align:center; position:relative; overflow:hidden; }
+.swot-hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 0%,rgba(255,105,0,0.18) 0%,transparent 60%); pointer-events:none; }
+.swot-hero .tag { background:rgba(255,105,0,0.2); border-color:rgba(255,105,0,0.4); margin-bottom:18px; }
+.swot-hero h1 { font-size:clamp(2.2rem,5vw,3.8rem); font-weight:900; letter-spacing:-0.03em; margin-bottom:14px; }
+.swot-hero p { color:rgba(255,255,255,0.55); font-size:1.05rem; max-width:580px; margin:0 auto; line-height:1.7; }
+
+/* ---- Breadcrumb ---- */
+.breadcrumb-bar { background:var(--bg-2); border-bottom:1px solid var(--border); }
+.breadcrumb { display:flex; align-items:center; gap:0; font-size:0.78rem; padding:10px 0; flex-wrap:wrap; }
+.breadcrumb a { color:var(--text-3); transition:color var(--t-fast); padding:2px 6px; border-radius:4px; }
+.breadcrumb a:hover { color:var(--orange); }
+.bc-sep { color:var(--text-3); opacity:0.35; padding:0 2px; font-size:0.65rem; }
+.bc-current { color:var(--text); font-weight:500; padding:2px 6px; }
+
+/* ---- SWOT Intro ---- */
+.swot-intro { max-width:820px; margin:0 auto; text-align:center; }
+.swot-intro h2 { font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:800; letter-spacing:-0.025em; margin-bottom:16px; }
+.swot-intro p { color:var(--text-2); font-size:1rem; line-height:1.8; margin-bottom:12px; }
+.swot-intro .disclaimer { font-size:0.82rem; color:var(--text-3); background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r); padding:12px 18px; margin-top:24px; }
+
+/* ---- SWOT Matrix ---- */
+.swot-matrix { display:grid; grid-template-columns:1fr 1fr; gap:0; border-radius:var(--r-xl); overflow:hidden; border:1px solid var(--border); box-shadow:var(--shadow-lg); margin-bottom:64px; }
+.swot-quadrant { padding:40px 36px; position:relative; overflow:hidden; transition:all var(--t); }
+.swot-quadrant:hover { z-index:2; box-shadow:0 0 0 3px inset; }
+.swot-q-letter { position:absolute; right:24px; top:16px; font-size:6rem; font-weight:900; opacity:0.06; line-height:1; letter-spacing:-0.05em; }
+.sq-header { display:flex; align-items:center; gap:14px; margin-bottom:24px; }
+.sq-icon { width:52px; height:52px; border-radius:var(--r); display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0; }
+.sq-title-wrap h3 { font-size:1.2rem; font-weight:800; margin-bottom:2px; }
+.sq-title-wrap span { font-size:0.75rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; opacity:0.6; }
+.sq-items { display:flex; flex-direction:column; gap:10px; }
+.sq-item { display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:var(--r-sm); background:rgba(0,0,0,0.03); transition:all var(--t-fast); }
+[data-theme="dark"] .sq-item { background:rgba(255,255,255,0.03); }
+.sq-item:hover { transform:translateX(4px); }
+.sq-bullet { width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:5px; }
+.sq-item p { font-size:0.875rem; line-height:1.55; color:var(--text-2); margin:0; }
+.sq-item strong { color:var(--text); font-weight:600; }
+
+/* Strengths — Green */
+.sq-s { background:linear-gradient(135deg, rgba(34,204,102,0.06), rgba(34,204,102,0.03)); border-right:1px solid var(--border); border-bottom:1px solid var(--border); }
+.sq-s .sq-icon { background:rgba(34,204,102,0.15); }
+.sq-s .sq-title-wrap h3 { color:#16a34a; }
+[data-theme="dark"] .sq-s .sq-title-wrap h3 { color:#22cc66; }
+.sq-s .sq-bullet { background:#22cc66; }
+.sq-s .sq-item:hover { background:rgba(34,204,102,0.08); }
+.sq-s .swot-q-letter { color:#22cc66; }
+
+/* Weaknesses — Yellow */
+.sq-w { background:linear-gradient(135deg, rgba(255,184,0,0.06), rgba(255,184,0,0.03)); border-bottom:1px solid var(--border); }
+.sq-w .sq-icon { background:rgba(255,184,0,0.15); }
+.sq-w .sq-title-wrap h3 { color:#b45309; }
+[data-theme="dark"] .sq-w .sq-title-wrap h3 { color:#FFB800; }
+.sq-w .sq-bullet { background:#FFB800; }
+.sq-w .sq-item:hover { background:rgba(255,184,0,0.08); }
+.sq-w .swot-q-letter { color:#FFB800; }
+
+/* Opportunities — Blue */
+.sq-o { background:linear-gradient(135deg, rgba(0,144,255,0.06), rgba(0,144,255,0.03)); border-right:1px solid var(--border); }
+.sq-o .sq-icon { background:rgba(0,144,255,0.15); }
+.sq-o .sq-title-wrap h3 { color:#1d4ed8; }
+[data-theme="dark"] .sq-o .sq-title-wrap h3 { color:#60a5fa; }
+.sq-o .sq-bullet { background:#0090FF; }
+.sq-o .sq-item:hover { background:rgba(0,144,255,0.08); }
+.sq-o .swot-q-letter { color:#0090FF; }
+
+/* Threats — Red */
+.sq-t { background:linear-gradient(135deg, rgba(255,59,48,0.06), rgba(255,59,48,0.03)); }
+.sq-t .sq-icon { background:rgba(255,59,48,0.15); }
+.sq-t .sq-title-wrap h3 { color:#b91c1c; }
+[data-theme="dark"] .sq-t .sq-title-wrap h3 { color:#f87171; }
+.sq-t .sq-bullet { background:#FF3B30; }
+.sq-t .sq-item:hover { background:rgba(255,59,48,0.08); }
+.sq-t .swot-q-letter { color:#FF3B30; }
+
+/* ---- Radar Chart (CSS) ---- */
+.radar-section { background:var(--bg-2); }
+.radar-inner { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+.radar-wrap { display:flex; justify-content:center; align-items:center; }
+.radar-canvas-wrap { position:relative; width:320px; height:320px; }
+.radar-labels { position:absolute; inset:-40px; }
+
+.score-bars { display:flex; flex-direction:column; gap:20px; }
+.score-bar-item { display:flex; flex-direction:column; gap:6px; }
+.score-bar-header { display:flex; justify-content:space-between; align-items:center; }
+.score-bar-label { font-size:0.85rem; font-weight:600; }
+.score-bar-val { font-size:0.85rem; font-weight:700; }
+.score-track { height:8px; background:var(--bg-3); border-radius:4px; overflow:hidden; }
+.score-fill { height:100%; border-radius:4px; transition:width 1.5s cubic-bezier(0.16,1,0.3,1); width:0; }
+
+/* ---- Strategic Summary ---- */
+.strategy-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.strategy-card { background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r-lg); padding:28px; transition:all var(--t); }
+.strategy-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); border-color:rgba(255,105,0,0.3); }
+.strategy-card .s-icon { font-size:1.8rem; margin-bottom:14px; }
+.strategy-card h3 { font-size:1rem; font-weight:800; margin-bottom:10px; }
+.strategy-card p { font-size:0.85rem; color:var(--text-2); line-height:1.65; }
+
+/* ---- Market Context ---- */
+.market-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.market-card { background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r-lg); padding:24px; text-align:center; }
+.market-card .mval { font-size:2rem; font-weight:900; color:var(--orange); letter-spacing:-0.03em; }
+.market-card .mlabel { font-size:0.78rem; color:var(--text-3); margin-top:4px; }
+.market-card .msub { font-size:0.72rem; color:var(--text-2); margin-top:6px; line-height:1.4; }
+
+/* ---- Conclusion Banner ---- */
+.conclusion { background:linear-gradient(135deg,var(--black),#1a1a1a); color:#fff; border-radius:var(--r-xl); padding:48px; text-align:center; }
+.conclusion h2 { font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:900; letter-spacing:-0.02em; margin-bottom:16px; }
+.conclusion p { color:rgba(255,255,255,0.6); max-width:640px; margin:0 auto 28px; font-size:0.97rem; line-height:1.75; }
+.conclusion-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+@media(max-width:900px){
+  .swot-matrix { grid-template-columns:1fr; }
+  .sq-s,.sq-w { border-right:none; }
+  .sq-s,.sq-o,.sq-w { border-bottom:1px solid var(--border); }
+  .radar-inner { grid-template-columns:1fr; }
+  .strategy-grid { grid-template-columns:1fr 1fr; }
+  .market-grid { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:600px){
+  .strategy-grid { grid-template-columns:1fr; }
+  .market-grid { grid-template-columns:1fr 1fr; }
+  .swot-quadrant { padding:28px 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-brand">Mi Carapanã <span>Pro</span></div>
+  <div class="loader-track"><div class="loader-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">mi</div>Xiaomi Health</a>
+    <ul class="nav-menu">
+      <li class="nav-item-dropdown">
+        <a href="#" class="nav-trigger">Produto <span class="nav-chevron">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="index.html#como-funciona"><span class="nd-icon">⚙️</span>Como Funciona</a>
+          <a href="index.html#refis"><span class="nd-icon">💊</span>Refis</a>
+          <a href="index.html#planos"><span class="nd-icon">📋</span>Planos</a>
+          <hr class="nav-dropdown-sep">
+          <a href="store.html"><span class="nd-icon">🛒</span>Comprar Agora</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown">
+        <a href="#" class="nav-trigger">Explorar <span class="nav-chevron">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="swot.html"><span class="nd-icon">📊</span>Análise SWOT</a>
+          <a href="historia.html"><span class="nd-icon">🕐</span>Como Foi Criado</a>
+          <a href="dashboard.html"><span class="nd-icon">📈</span>Dashboard Demo</a>
+          <a href="simulador.html"><span class="nd-icon">🎯</span>Simulador de Plano</a>
+        </div>
+      </li>
+      <li><a href="noticias.html">Notícias</a></li>
+      <li><a href="suporte.html">Suporte</a></li>
+      <li><a href="tech.html">Docs</a></li>
+      <li><a href="store.html" class="btn-nav">Comprar</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="search-btn" id="searchBtn">🔍</button>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-section">Produto</div>
+  <a href="index.html">🏠 Início</a>
+  <a href="index.html#planos">📋 Planos</a>
+  <div class="mm-section">Explorar</div>
+  <a href="swot.html" style="color:var(--orange)">📊 Análise SWOT</a>
+  <a href="historia.html">🕐 Como Foi Criado</a>
+  <a href="dashboard.html">📈 Dashboard Demo</a>
+  <a href="simulador.html">🎯 Simulador</a>
+  <div class="mm-section">Mais</div>
+  <a href="noticias.html">📰 Notícias</a>
+  <a href="suporte.html">🆘 Suporte</a>
+  <a href="tech.html">📄 Docs Técnicas</a>
+  <a href="store.html" style="color:var(--orange);font-weight:700">🛒 Comprar Agora</a>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span class="s-icon">🔍</span>
+      <input type="text" class="s-input" placeholder="Buscar em Mi Carapanã Pro..." id="searchInput" autocomplete="off">
+      <button class="s-close" id="searchClose">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="swot-hero">
+  <div class="swot-hero-bg"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="tag">Estratégia de Mercado</div>
+    <h1>Análise SWOT<br><span style="color:var(--orange)">Mi Carapanã Pro</span></h1>
+    <p>Uma análise estratégica profunda das Forças, Fraquezas, Oportunidades e Ameaças do produto — com base nos pilares do empreendedorismo e inovação tecnológica.</p>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-bar">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Início</a>
+      <span class="bc-sep">›</span>
+      <span class="bc-current">Análise SWOT</span>
+    </div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="section-py">
+  <div class="container">
+    <div class="swot-intro reveal">
+      <div class="tag" style="margin-bottom:20px">O que é SWOT?</div>
+      <h2>A ferramenta estratégica que define<br><span class="text-gradient">vencedores no mercado</span></h2>
+      <p>A análise SWOT (Strengths, Weaknesses, Opportunities, Threats) é uma das ferramentas mais poderosas do empreendedorismo moderno. Ela permite enxergar com clareza cirúrgica onde um produto ou empresa está forte, onde é vulnerável, quais janelas de oportunidade existem no mercado e de quais ameaças externas deve se proteger.</p>
+      <p>Para o Mi Carapanã Pro — um produto que nasceu na interseção da biotecnologia, inteligência artificial e design de consumo — essa análise é especialmente reveladora. Estamos diante de uma inovação radical, e inovações radicais por natureza carregam tanto potencial explosivo quanto riscos reais que precisam ser navegados com estratégia.</p>
+      <div class="disclaimer">⚠️ Esta análise tem fins educativos e estratégicos. O Mi Carapanã Pro é um produto conceitual fictício criado para fins criativos e de aprendizado.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET NUMBERS -->
+<section style="padding-bottom:64px">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:32px">
+      <div class="tag">Contexto de Mercado</div>
+      <h2>O cenário onde o<br><span class="text-gradient">Mi Carapanã Pro compete</span></h2>
+    </div>
+    <div class="market-grid">
+      <div class="market-card reveal">
+        <div class="mval">$659B</div>
+        <div class="mlabel">Mercado global de Health-Tech</div>
+        <div class="msub">Projeção até 2025 (Grand View Research)</div>
+      </div>
+      <div class="market-card reveal reveal-delay-1">
+        <div class="mval">34%</div>
+        <div class="mlabel">Crescimento anual de wearables de saúde</div>
+        <div class="msub">CAGR projetado 2023–2028</div>
+      </div>
+      <div class="market-card reveal reveal-delay-2">
+        <div class="mval">2B+</div>
+        <div class="mlabel">Pessoas com deficiência vitamínica global</div>
+        <div class="msub">Potencial mercado endereçável</div>
+      </div>
+      <div class="market-card reveal reveal-delay-3">
+        <div class="mval">$48B</div>
+        <div class="mlabel">Mercado de suplementos vitamínicos</div>
+        <div class="msub">Segmento que o produto pode disruptar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SWOT MATRIX -->
+<section style="padding-bottom:80px">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:40px">
+      <div class="tag">Matriz estratégica</div>
+      <h2>A Matriz SWOT<br><span class="text-gradient">Completa</span></h2>
+    </div>
+    <div class="swot-matrix">
+
+      <!-- STRENGTHS -->
+      <div class="swot-quadrant sq-s reveal">
+        <span class="swot-q-letter">S</span>
+        <div class="sq-header">
+          <div class="sq-icon">💪</div>
+          <div class="sq-title-wrap">
+            <h3>Forças</h3>
+            <span>Strengths — Vantagens internas</span>
+          </div>
+        </div>
+        <div class="sq-items">
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#22cc66"></div>
+            <p><strong>Mercado virgem, sem concorrente direto.</strong> O Mi Carapanã Pro é o único produto no mundo que combina biotecnologia com administração autônoma de vitaminas. Quem chega primeiro define as regras do mercado.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#22cc66"></div>
+            <p><strong>Experiência passiva de saúde.</strong> O produto funciona durante o sono, eliminando a fricção da auto-administração de suplementos. Zero esforço do usuário = adesão máxima.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#22cc66"></div>
+            <p><strong>Ecossistema Xiaomi já estabelecido.</strong> A marca conta com 500M de usuários globais, distribuição em 100+ países e confiança construída há mais de uma década. O lançamento nasce com audiência.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#22cc66"></div>
+            <p><strong>Modelo de receita recorrente (razor & blade).</strong> Os refis criam um fluxo de caixa previsível e crescente — similar ao modelo de SaaS, mas no mundo físico. Cada usuário fidelizado gera receita mensal por anos.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#22cc66"></div>
+            <p><strong>IA personalizada como diferencial.</strong> A plataforma SWAT aprende com cada usuário. Quanto mais tempo de uso, mais precisa e personalizada a solução — criando um "fosso competitivo" baseado em dados.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#22cc66"></div>
+            <p><strong>Atende múltiplos usuários por dispositivo.</strong> Alto valor por unidade vendida. Uma família de 4 pessoas paga pelo plano Pro — aumentando o ticket médio sem aumentar o custo de aquisição.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#22cc66"></div>
+            <p><strong>Barreiras de entrada por patentes.</strong> A tecnologia de microinjeção nanométrica, navegação autônoma e identificação biométrica são patenteáveis — criando muros legais contra cópias.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEAKNESSES -->
+      <div class="swot-quadrant sq-w reveal reveal-delay-1">
+        <span class="swot-q-letter">W</span>
+        <div class="sq-header">
+          <div class="sq-icon">⚠️</div>
+          <div class="sq-title-wrap">
+            <h3>Fraquezas</h3>
+            <span>Weaknesses — Vulnerabilidades internas</span>
+          </div>
+        </div>
+        <div class="sq-items">
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#FFB800"></div>
+            <p><strong>Barreira psicológica de adoção.</strong> "Ser picado por um mosquito voluntariamente" vai contra instintos humanos profundos. Educar o mercado sobre a segurança e benefícios exige investimento massivo em marketing e prova social.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#FFB800"></div>
+            <p><strong>Dependência de produto complementar.</strong> O funcionamento pleno requer a Xiaomi Health Band. Isso aumenta o custo total de entrada para o consumidor e cria um pré-requisito que pode desacelerar a adoção inicial.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#FFB800"></div>
+            <p><strong>Alto investimento inicial.</strong> O plano Basic começa em R$ 599,90 — muito acima de um pote de suplementos. Em mercados emergentes, o preço pode ser a principal barreira de entrada.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#FFB800"></div>
+            <p><strong>Complexidade regulatória extrema.</strong> Um dispositivo que injeta substâncias no corpo humano enfrenta as regulamentações mais rígidas do mundo (ANVISA, FDA, CE). Ciclos de aprovação de 2 a 5 anos podem atrasar lançamentos globais.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#FFB800"></div>
+            <p><strong>Cadeia de suprimentos ultra-complexa.</strong> Combinar nanotecnologia, biotecnologia, IA e farmacologia em um único produto exige fornecedores altamente especializados — criando fragilidade na supply chain.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#FFB800"></div>
+            <p><strong>Risco de recall catastrófico.</strong> Um erro de dosagem vitamínica num produto de saúde pode gerar danos à marca irreversíveis, processos judiciais e perda de confiança do consumidor. A margem de erro é zero.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPPORTUNITIES -->
+      <div class="swot-quadrant sq-o reveal">
+        <span class="swot-q-letter">O</span>
+        <div class="sq-header">
+          <div class="sq-icon">🚀</div>
+          <div class="sq-title-wrap">
+            <h3>Oportunidades</h3>
+            <span>Opportunities — Potencial externo</span>
+          </div>
+        </div>
+        <div class="sq-items">
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#0090FF"></div>
+            <p><strong>Explosão global do mercado de health-tech.</strong> O setor cresce 34% ao ano e deve atingir US$ 659 bilhões. Entregar tecnologia premium de saúde é exatamente o que bilhões de consumidores pós-pandemia buscam ativamente.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#0090FF"></div>
+            <p><strong>Expansão para medicamentos e hormônios.</strong> A mesma plataforma que entrega vitaminas pode, no futuro, entregar antidepressivos, hormônios, insulina ou imunoterápicos — abrindo mercados de centenas de bilhões de dólares.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#0090FF"></div>
+            <p><strong>Parcerias com planos de saúde e hospitais.</strong> Operadoras de saúde pagam fortunas em tratamentos de doenças causadas por deficiências vitamínicas. O Mi Carapanã Pro pode ser adotado como ferramenta de prevenção — com custo coberto pelo plano.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#0090FF"></div>
+            <p><strong>Mercado B2B corporativo.</strong> Empresas investem em saúde preventiva dos funcionários para reduzir afastamentos. Um "kit empresarial" do Mi Carapanã Pro para escritórios e fábricas é um vertical de alto ticket praticamente inexplorado.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#0090FF"></div>
+            <p><strong>Geração Z e Millennials como adotantes precoces.</strong> As gerações mais jovens já usam wearables, apps de saúde e biohacking. Para eles, a ideia de um mosquito que melhora a saúde é "inovação desejável", não "coisa estranha".</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#0090FF"></div>
+            <p><strong>Sustentabilidade como argumento de venda.</strong> Cada Mi Carapanã Pro elimina centenas de embalagens plásticas de suplementos por ano. O argumento ESG abre portas com investidores, governos e consumidores conscientes.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#0090FF"></div>
+            <p><strong>Dados de saúde como ativo estratégico.</strong> Com milhões de usuários, a Xiaomi pode acumular o maior dataset de saúde preventiva do mundo — permitindo pesquisas médicas, parcerias com farmacêuticas e insights sem precedentes.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- THREATS -->
+      <div class="swot-quadrant sq-t reveal reveal-delay-1">
+        <span class="swot-q-letter">T</span>
+        <div class="sq-header">
+          <div class="sq-icon">🛡️</div>
+          <div class="sq-title-wrap">
+            <h3>Ameaças</h3>
+            <span>Threats — Riscos externos</span>
+          </div>
+        </div>
+        <div class="sq-items">
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#FF3B30"></div>
+            <p><strong>Resistência cultural organizada.</strong> Grupos antitecnologia, movimentos de privacidade e setores religiosos conservadores podem criar pressão pública contra "mosquitos injetores". Um escândalo viral pode destruir anos de reputação em dias.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#FF3B30"></div>
+            <p><strong>Big Pharma entrando no mercado.</strong> Se o Mi Carapanã Pro provar que o modelo funciona, gigantes como Pfizer, Johnson & Johnson e Novartis têm capital, regulatório e distribuição para lançar versões competitivas em escala global.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#FF3B30"></div>
+            <p><strong>Risco crítico de cibersegurança.</strong> Um dispositivo conectado à internet que injeta substâncias no corpo humano é o alvo mais crítico de hacking que existe. Uma brecha de segurança não causa apenas roubo de dados — pode causar danos físicos reais.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#FF3B30"></div>
+            <p><strong>Regulamentação proibitiva.</strong> Governos podem banir ou restringir severamente o produto — especialmente em países com legislação sanitária mais conservadora. A Europa e os EUA têm processos regulatórios que podem levar 5+ anos.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#FF3B30"></div>
+            <p><strong>Clones asiáticos de baixo custo.</strong> Fabricantes chineses de menor porte, ao verem o sucesso do produto, podem lançar versões mais baratas sem os padrões de segurança da Xiaomi — associando incidentes de qualidade ao produto original.</p>
+          </div>
+          <div class="sq-item">
+            <div class="sq-bullet" style="background:#FF3B30"></div>
+            <p><strong>Questionamentos sobre privacidade de dados biométricos.</strong> Coletar dados de saúde em tempo real de usuários dormindo é um terreno delicado. Legislações como LGPD, GDPR e CCPA exigem conformidade rigorosa, e vazamentos de dados médicos têm consequências legais gravíssimas.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RADAR / SCORES -->
+<section class="radar-section section-py">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:48px">
+      <div class="tag">Scorecard estratégico</div>
+      <h2>Posicionamento<br><span class="text-gradient">competitivo</span></h2>
+      <p>Avaliação qualitativa dos fatores estratégicos do Mi Carapanã Pro em relação ao mercado de health-tech.</p>
+    </div>
+    <div class="radar-inner">
+      <div>
+        <canvas id="radarCanvas" width="320" height="320" style="display:block;margin:0 auto"></canvas>
+      </div>
+      <div class="score-bars" id="scoreBars">
+        <div class="score-bar-item">
+          <div class="score-bar-header">
+            <span class="score-bar-label" style="color:#22cc66">💪 Força do Produto</span>
+            <span class="score-bar-val" style="color:#22cc66">9.2/10</span>
+          </div>
+          <div class="score-track"><div class="score-fill" data-pct="92" style="background:#22cc66"></div></div>
+        </div>
+        <div class="score-bar-item">
+          <div class="score-bar-header">
+            <span class="score-bar-label" style="color:#0090FF">🚀 Potencial de Mercado</span>
+            <span class="score-bar-val" style="color:#0090FF">9.7/10</span>
+          </div>
+          <div class="score-track"><div class="score-fill" data-pct="97" style="background:#0090FF"></div></div>
+        </div>
+        <div class="score-bar-item">
+          <div class="score-bar-header">
+            <span class="score-bar-label" style="color:var(--orange)">🏆 Força da Marca Xiaomi</span>
+            <span class="score-bar-val" style="color:var(--orange)">8.8/10</span>
+          </div>
+          <div class="score-track"><div class="score-fill" data-pct="88" style="background:var(--orange)"></div></div>
+        </div>
+        <div class="score-bar-item">
+          <div class="score-bar-header">
+            <span class="score-bar-label" style="color:#FFB800">⚠️ Complexidade de Execução</span>
+            <span class="score-bar-val" style="color:#FFB800">7.5/10</span>
+          </div>
+          <div class="score-track"><div class="score-fill" data-pct="75" style="background:#FFB800"></div></div>
+        </div>
+        <div class="score-bar-item">
+          <div class="score-bar-header">
+            <span class="score-bar-label" style="color:#FF3B30">🛡️ Exposição a Ameaças</span>
+            <span class="score-bar-val" style="color:#FF3B30">6.8/10</span>
+          </div>
+          <div class="score-track"><div class="score-fill" data-pct="68" style="background:#FF3B30"></div></div>
+        </div>
+        <div class="score-bar-item">
+          <div class="score-bar-header">
+            <span class="score-bar-label">📊 Score SWOT Geral</span>
+            <span class="score-bar-val" style="color:var(--orange)">8.4/10</span>
+          </div>
+          <div class="score-track"><div class="score-fill" data-pct="84" style="background:linear-gradient(90deg,var(--orange),#FF9500)"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRATEGIC ACTIONS -->
+<section class="section-py">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Estratégia recomendada</div>
+      <h2>O que a análise SWOT<br><span class="text-gradient">nos diz para fazer</span></h2>
+      <p>Com base no cruzamento dos quadrantes, três estratégias emergem como prioritárias para maximizar o potencial do Mi Carapanã Pro.</p>
+    </div>
+    <div class="strategy-grid">
+      <div class="strategy-card reveal">
+        <div class="s-icon">⚡</div>
+        <h3>Estratégia S-O: Ataque Agressivo</h3>
+        <p>Use a força da marca Xiaomi e a inovação do produto para capturar a janela de oportunidade do mercado health-tech antes que concorrentes se estabeleçam. Priorize lançamento nos mercados asiáticos e latino-americanos, onde a Xiaomi já tem presença forte e a regulação é mais ágil. Cada mês conta quando se é pioneiro.</p>
+      </div>
+      <div class="strategy-card reveal reveal-delay-1">
+        <div class="s-icon">🛡️</div>
+        <h3>Estratégia W-T: Blindagem</h3>
+        <p>Invista pesadamente em segurança cibernética antes do lançamento — um breach em um produto que injeta substâncias no corpo seria catastrófico. Paralelamente, construa um programa de embaixadores médicos e científicos para contrapor narrativas negativas. Chegue às regulamentações proativamente, não defensivamente.</p>
+      </div>
+      <div class="strategy-card reveal reveal-delay-2">
+        <div class="s-icon">🌐</div>
+        <h3>Estratégia S-T: Diferenciação</h3>
+        <p>Transforme a ameaça da Big Pharma em parceria. Em vez de competir com laboratórios farmacêuticos, ofereça a plataforma Mi Carapanã Pro como canal de distribuição para medicamentos já aprovados — criando um ecossistema que concorrentes não conseguem replicar facilmente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="section-py">
+  <div class="container">
+    <div class="conclusion reveal">
+      <div class="tag" style="background:rgba(255,105,0,0.2);border-color:rgba(255,105,0,0.4);margin:0 auto 20px;display:table">✦ Veredicto estratégico</div>
+      <h2>O Mi Carapanã Pro tem<br>tudo para vencer — se executado com rigor</h2>
+      <p>A análise SWOT é clara: o produto nasce com vantagens competitivas extraordinárias em um mercado em explosão. As fraquezas são endereçáveis com capital e execução. As ameaças são gerenciáveis com estratégia. E as oportunidades são históricas.<br><br>O maior risco não está no produto — está na execução apressada. O Mi Carapanã Pro precisa conquistar primeiro a confiança do consumidor, depois escalar. Feito assim, tem o potencial de redefinir completamente o mercado global de saúde preventiva.</p>
+      <div class="conclusion-actions">
+        <a href="simulador.html" class="btn btn-primary">🎯 Descobrir meu Plano Ideal</a>
+        <a href="store.html" class="btn btn-white">🛒 Fazer Pré-venda</a>
+        <a href="historia.html" class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,0.2)">🕐 Ver a História</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2025 Xiaomi Inc. — Análise SWOT Mi Carapanã Pro — Produto fictício para fins educativos.</span>
+      <div style="display:flex;gap:16px"><a href="index.html">Início</a><a href="store.html">Loja</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+// Animate score bars on scroll
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.score-fill').forEach(bar => {
+        bar.style.width = bar.dataset.pct + '%';
+      });
+      barObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+const sb = document.getElementById('scoreBars');
+if (sb) barObs.observe(sb);
+
+// Radar Chart
+const canvas = document.getElementById('radarCanvas');
+if (canvas) {
+  const ctx = canvas.getContext('2d');
+  const cx = 160, cy = 160, r = 120;
+  const labels = ['Inovação','Mercado','Marca','Execução','Segurança','Receita'];
+  const scores = [0.95, 0.97, 0.88, 0.75, 0.78, 0.90];
+  const colors = ['#22cc66','#0090FF','#FF6900','#FFB800','#FF3B30','#9C27B0'];
+  const angles = labels.map((_, i) => (Math.PI * 2 * i / labels.length) - Math.PI / 2);
+
+  function drawRadar() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    ctx.clearRect(0, 0, 320, 320);
+
+    // Grid rings
+    [0.25,0.5,0.75,1].forEach(scale => {
+      ctx.beginPath();
+      angles.forEach((a, i) => {
+        const x = cx + Math.cos(a) * r * scale;
+        const y = cy + Math.sin(a) * r * scale;
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // Spokes
+    angles.forEach(a => {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // Data polygon
+    ctx.beginPath();
+    angles.forEach((a, i) => {
+      const x = cx + Math.cos(a) * r * scores[i];
+      const y = cy + Math.sin(a) * r * scores[i];
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255,105,0,0.12)';
+    ctx.fill();
+    ctx.strokeStyle = '#FF6900';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Data points
+    angles.forEach((a, i) => {
+      const x = cx + Math.cos(a) * r * scores[i];
+      const y = cy + Math.sin(a) * r * scores[i];
+      ctx.beginPath();
+      ctx.arc(x, y, 5, 0, Math.PI * 2);
+      ctx.fillStyle = colors[i];
+      ctx.fill();
+    });
+
+    // Labels
+    ctx.font = 'bold 11px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    angles.forEach((a, i) => {
+      const dist = r + 22;
+      const x = cx + Math.cos(a) * dist;
+      const y = cy + Math.sin(a) * dist + 4;
+      ctx.fillStyle = isDark ? 'rgba(255,255,255,0.7)' : '#444';
+      ctx.fillText(labels[i], x, y);
+    });
+  }
+
+  drawRadar();
+  document.getElementById('themeToggle')?.addEventListener('click', () => setTimeout(drawRadar, 50));
+}
+</script>
+</body>
+</html>

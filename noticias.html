@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Notícias — Mi Carapanã Pro | Xiaomi</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.news-hero{background:var(--black);color:#fff;padding:100px 0 56px;text-align:center;position:relative;overflow:hidden}
+.news-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(255,105,0,0.15),transparent 55%);pointer-events:none}
+.news-hero .tag{background:rgba(255,105,0,0.2);border-color:rgba(255,105,0,0.4);margin-bottom:16px}
+.news-hero h1{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;letter-spacing:-0.03em;margin-bottom:12px}
+.news-hero p{color:rgba(255,255,255,0.5);font-size:0.95rem;max-width:480px;margin:0 auto}
+.breadcrumb-bar{background:var(--bg-2);border-bottom:1px solid var(--border)}
+.breadcrumb{display:flex;align-items:center;font-size:0.78rem;padding:10px 0}
+.breadcrumb a{color:var(--text-3);padding:2px 6px;border-radius:4px;transition:color var(--t-fast)}
+.breadcrumb a:hover{color:var(--orange)}
+.bc-sep{color:var(--text-3);opacity:0.35;padding:0 2px;font-size:0.65rem}
+.bc-current{color:var(--text);font-weight:500;padding:2px 6px}
+
+/* Category Filters */
+.cat-bar{background:var(--bg-2);border-bottom:1px solid var(--border);padding:12px 0;position:sticky;top:64px;z-index:90}
+.cat-filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.cat-btn{padding:7px 16px;border-radius:var(--r-full);font-size:0.8rem;font-weight:600;background:var(--bg);border:1px solid var(--border);color:var(--text-2);cursor:pointer;transition:all var(--t-fast);white-space:nowrap;flex-shrink:0}
+.cat-btn.active,.cat-btn:hover{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+/* Featured Article */
+.featured-article{background:var(--black);color:#fff;border-radius:var(--r-xl);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;margin-bottom:48px;box-shadow:var(--shadow-lg)}
+.feat-visual{height:100%;min-height:320px;display:flex;align-items:center;justify-content:center;font-size:6rem;background:linear-gradient(135deg,#111,#1a1a1a);position:relative;overflow:hidden}
+.feat-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,105,0,0.12),transparent)}
+.feat-body{padding:40px 36px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.feat-cat{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--orange)}
+.feat-body h2{font-size:1.6rem;font-weight:800;letter-spacing:-0.02em;line-height:1.2}
+.feat-body p{color:rgba(255,255,255,0.55);font-size:0.9rem;line-height:1.7}
+.feat-meta{display:flex;align-items:center;gap:12px;font-size:0.78rem;color:rgba(255,255,255,0.4)}
+.feat-badge{padding:4px 10px;background:var(--orange);color:#fff;border-radius:var(--r-full);font-size:0.65rem;font-weight:700;text-transform:uppercase}
+
+/* News Grid */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.news-card{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--t);cursor:pointer}
+.news-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(255,105,0,0.25)}
+.nc-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;background:linear-gradient(135deg,var(--bg-3),var(--bg-2));position:relative}
+.nc-cat-badge{position:absolute;top:10px;left:10px;padding:3px 10px;border-radius:var(--r-full);font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em}
+.nc-body{padding:18px 18px 20px}
+.nc-cat{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--orange);margin-bottom:8px}
+.nc-title{font-size:0.97rem;font-weight:700;line-height:1.35;margin-bottom:8px}
+.nc-excerpt{font-size:0.82rem;color:var(--text-2);line-height:1.6;margin-bottom:12px}
+.nc-meta{display:flex;align-items:center;justify-content:space-between;font-size:0.72rem;color:var(--text-3)}
+.nc-author{display:flex;align-items:center;gap:6px}
+.nc-avatar{width:22px;height:22px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:#fff;font-weight:700}
+
+/* Sidebar */
+.news-layout{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start}
+.news-sidebar{position:sticky;top:120px}
+.sidebar-section{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;margin-bottom:20px}
+.sidebar-section h4{font-size:0.85rem;font-weight:700;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.trending-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:all var(--t-fast)}
+.trending-item:last-child{border-bottom:none;padding-bottom:0}
+.trending-item:hover .ti-title{color:var(--orange)}
+.ti-num{font-size:1.2rem;font-weight:900;color:var(--orange-light);opacity:0.4;width:24px;flex-shrink:0;line-height:1.4}
+.ti-title{font-size:0.82rem;font-weight:600;line-height:1.4}
+.ti-date{font-size:0.7rem;color:var(--text-3);margin-top:2px}
+.newsletter-mini input{width:100%;padding:10px 14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-size:0.85rem;font-family:var(--font);outline:none;margin-bottom:8px;transition:border-color var(--t-fast)}
+.newsletter-mini input:focus{border-color:var(--orange)}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:6px}
+.news-tag{padding:4px 10px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-full);font-size:0.72rem;font-weight:600;color:var(--text-2);cursor:pointer;transition:all var(--t-fast)}
+.news-tag:hover{background:var(--orange-light);color:var(--orange);border-color:rgba(255,105,0,0.3)}
+
+/* Article Modal */
+.art-modal-body{max-height:70vh;overflow-y:auto}
+.art-modal-thumb{height:220px;display:flex;align-items:center;justify-content:center;font-size:5rem;background:linear-gradient(135deg,var(--bg-2),var(--bg-3));border-radius:var(--r-lg);margin-bottom:24px}
+.art-modal-cat{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--orange);margin-bottom:8px}
+.art-modal-title{font-size:1.4rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:12px}
+.art-modal-meta{font-size:0.78rem;color:var(--text-3);margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.art-modal-body p{font-size:0.9rem;color:var(--text-2);line-height:1.8;margin-bottom:14px}
+.art-modal-body h3{font-size:1rem;font-weight:700;margin:20px 0 10px}
+
+@media(max-width:1024px){.news-layout{grid-template-columns:1fr}.news-sidebar{position:static}.featured-article{grid-template-columns:1fr}}
+@media(max-width:768px){.news-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.news-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page-loader" id="pageLoader"><div class="loader-brand">Mi Carapanã <span>Pro</span></div><div class="loader-track"><div class="loader-fill"></div></div></div>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">mi</div>Xiaomi Health</a>
+    <ul class="nav-menu">
+      <li class="nav-item-dropdown"><a href="#" class="nav-trigger">Produto <span class="nav-chevron">▾</span></a><div class="nav-dropdown"><a href="index.html#como-funciona"><span class="nd-icon">⚙️</span>Como Funciona</a><a href="index.html#refis"><span class="nd-icon">💊</span>Refis</a><a href="index.html#planos"><span class="nd-icon">📋</span>Planos</a><hr class="nav-dropdown-sep"><a href="store.html"><span class="nd-icon">🛒</span>Comprar</a></div></li>
+      <li class="nav-item-dropdown"><a href="#" class="nav-trigger">Explorar <span class="nav-chevron">▾</span></a><div class="nav-dropdown"><a href="swot.html"><span class="nd-icon">📊</span>Análise SWOT</a><a href="historia.html"><span class="nd-icon">🕐</span>Como Foi Criado</a><a href="dashboard.html"><span class="nd-icon">📈</span>Dashboard</a><a href="simulador.html"><span class="nd-icon">🎯</span>Simulador</a></div></li>
+      <li><a href="noticias.html" style="color:var(--orange)">Notícias</a></li><li><a href="suporte.html">Suporte</a></li><li><a href="tech.html">Docs</a></li>
+      <li><a href="store.html" class="btn-nav">Comprar</a></li>
+    </ul>
+    <div class="nav-actions"><button class="search-btn" id="searchBtn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-section">Navegação</div>
+  <a href="index.html">🏠 Início</a><a href="swot.html">📊 SWOT</a><a href="historia.html">🕐 História</a><a href="simulador.html">🎯 Simulador</a>
+  <div class="mm-section">Mais</div>
+  <a href="noticias.html" style="color:var(--orange)">📰 Notícias</a><a href="suporte.html">🆘 Suporte</a><a href="tech.html">📄 Docs</a><a href="store.html" style="color:var(--orange);font-weight:700">🛒 Comprar</a>
+</div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span class="s-icon">🔍</span><input type="text" class="s-input" placeholder="Buscar notícias..." id="searchInput" autocomplete="off"><button class="s-close" id="searchClose">✕</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="news-hero">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="tag">Portal de Notícias</div>
+    <h1>Xiaomi Health<br><span style="color:var(--orange)">News</span></h1>
+    <p>Atualizações do produto, novos refis, eventos e as últimas novidades da linha Mi Carapanã.</p>
+  </div>
+</div>
+<div class="breadcrumb-bar"><div class="container"><div class="breadcrumb"><a href="index.html">Início</a><span class="bc-sep">›</span><span class="bc-current">Notícias</span></div></div></div>
+
+<div class="cat-bar">
+  <div class="container">
+    <div class="cat-filters">
+      <button class="cat-btn active" onclick="filterNews('all',this)">🗞 Todas</button>
+      <button class="cat-btn" onclick="filterNews('produto',this)">🦟 Produto</button>
+      <button class="cat-btn" onclick="filterNews('ia',this)">🧠 IA & Tecnologia</button>
+      <button class="cat-btn" onclick="filterNews('saude',this)">❤️ Saúde</button>
+      <button class="cat-btn" onclick="filterNews('refis',this)">💊 Refis</button>
+      <button class="cat-btn" onclick="filterNews('eventos',this)">🎉 Eventos</button>
+      <button class="cat-btn" onclick="filterNews('empresa',this)">🏢 Empresa</button>
+    </div>
+  </div>
+</div>
+
+<section class="section-py">
+  <div class="container">
+    <div class="news-layout">
+      <div>
+        <!-- Featured -->
+        <div class="featured-article reveal" onclick="openArticle('featured')">
+          <div class="feat-visual">🦟</div>
+          <div class="feat-body">
+            <div class="feat-cat">🔥 Destaque · Produto</div>
+            <div><span class="feat-badge">Novo</span></div>
+            <h2>Mi Carapanã Pro entra em fase de pré-venda global com recorde de 2 milhões de cadastros</h2>
+            <p>Produto rompeu todas as expectativas ao acumular mais de 2 milhões de pré-cadastros em apenas 72 horas após o anúncio global. Xiaomi confirma expansão para 28 países no lançamento.</p>
+            <div class="feat-meta">
+              <span>📅 15 Jun 2025</span>
+              <span>✍️ Redação Xiaomi</span>
+              <span>⏱ 5 min de leitura</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid -->
+        <div class="news-grid" id="newsGrid">
+
+          <div class="news-card reveal" data-cat="ia" onclick="openArticle('ia1')">
+            <div class="nc-thumb" style="background:linear-gradient(135deg,#0d1b2a,#1a2a3a)">🧠
+              <span class="nc-cat-badge" style="background:#0090FF;color:#fff">IA</span>
+            </div>
+            <div class="nc-body">
+              <div class="nc-cat">IA & Tecnologia</div>
+              <div class="nc-title">SWAT AI alcança 99,7% de precisão em testes independentes da UFRJ</div>
+              <p class="nc-excerpt">Pesquisadores da Universidade Federal do Rio de Janeiro validaram a plataforma de IA do Mi Carapanã Pro em estudo duplo-cego com 800 participantes.</p>
+              <div class="nc-meta">
+                <div class="nc-author"><div class="nc-avatar">X</div>Xiaomi Lab</div>
+                <span>12 Jun 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="news-card reveal reveal-delay-1" data-cat="refis" onclick="openArticle('refis1')">
+            <div class="nc-thumb" style="background:linear-gradient(135deg,#1a0d0a,#2a1a10)">💊
+              <span class="nc-cat-badge" style="background:var(--orange);color:#fff">Novo</span>
+            </div>
+            <div class="nc-body">
+              <div class="nc-cat">Refis</div>
+              <div class="nc-title">Novo Sleep Pack promete melhorar qualidade do sono em até 60%</div>
+              <p class="nc-excerpt">Xiaomi anuncia o quinto tipo de refil: o Sleep Pack, com Melatonina, Magnésio e Triptofano em formulação exclusiva para distúrbios do sono.</p>
+              <div class="nc-meta">
+                <div class="nc-author"><div class="nc-avatar">M</div>Maria Santos</div>
+                <span>10 Jun 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="news-card reveal reveal-delay-2" data-cat="eventos" onclick="openArticle('evt1')">
+            <div class="nc-thumb" style="background:linear-gradient(135deg,#0a1a0d,#102a15)">🎉
+              <span class="nc-cat-badge" style="background:#22cc66;color:#fff">Evento</span>
+            </div>
+            <div class="nc-body">
+              <div class="nc-cat">Eventos</div>
+              <div class="nc-title">Xiaomi Health Summit 2025 confirmado para São Paulo em agosto</div>
+              <p class="nc-excerpt">O primeiro grande evento de saúde da Xiaomi no Brasil reunirá especialistas, médicos e os primeiros usuários beta do Mi Carapanã Pro.</p>
+              <div class="nc-meta">
+                <div class="nc-author"><div class="nc-avatar">R</div>Ricardo Alves</div>
+                <span>8 Jun 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="news-card reveal" data-cat="saude" onclick="openArticle('sau1')">
+            <div class="nc-thumb" style="background:linear-gradient(135deg,#0a0d1a,#101525)">❤️
+              <span class="nc-cat-badge" style="background:#9C27B0;color:#fff">Pesquisa</span>
+            </div>
+            <div class="nc-body">
+              <div class="nc-cat">Saúde</div>
+              <div class="nc-title">Deficiência vitamínica afeta 78% dos brasileiros — e você provavelmente faz parte desse grupo</div>
+              <p class="nc-excerpt">Novo estudo do IBGE revela o cenário preocupante da nutrição no Brasil e por que dispositivos como o Mi Carapanã Pro chegam na hora certa.</p>
+              <div class="nc-meta">
+                <div class="nc-author"><div class="nc-avatar">C</div>Dra. Carla M.</div>
+                <span>5 Jun 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="news-card reveal reveal-delay-1" data-cat="produto" onclick="openArticle('prod1')">
+            <div class="nc-thumb" style="background:linear-gradient(135deg,#1a0a00,#2a1500)">🦟
+              <span class="nc-cat-badge" style="background:var(--orange);color:#fff">Update</span>
+            </div>
+            <div class="nc-body">
+              <div class="nc-cat">Produto</div>
+              <div class="nc-title">Firmware 2.4.1 traz modo "Férias" e suporte a 10 usuários simultâneos</div>
+              <p class="nc-excerpt">A nova atualização do Mi Carapanã Pro adiciona modo de operação reduzida para viagens e expande o limite de usuários para planos Ultra.</p>
+              <div class="nc-meta">
+                <div class="nc-author"><div class="nc-avatar">X</div>Xiaomi Dev</div>
+                <span>3 Jun 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="news-card reveal reveal-delay-2" data-cat="empresa" onclick="openArticle('emp1')">
+            <div class="nc-thumb" style="background:linear-gradient(135deg,#0a0a1a,#15152a)">🏢
+              <span class="nc-cat-badge" style="background:#607D8B;color:#fff">Empresa</span>
+            </div>
+            <div class="nc-body">
+              <div class="nc-cat">Empresa</div>
+              <div class="nc-title">Xiaomi anuncia parceria com rede Dasa para integração ao plano de saúde</div>
+              <p class="nc-excerpt">Em acordo pioneiro, operadora de saúde passa a cobrir o Mi Carapanã Pro como dispositivo de saúde preventiva para clientes Premium.</p>
+              <div class="nc-meta">
+                <div class="nc-author"><div class="nc-avatar">F</div>Felipe Costa</div>
+                <span>1 Jun 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="news-card reveal" data-cat="ia" onclick="openArticle('ia2')">
+            <div class="nc-thumb" style="background:linear-gradient(135deg,#0d1b2a,#0a2230)">⚡
+              <span class="nc-cat-badge" style="background:#0090FF;color:#fff">IA</span>
+            </div>
+            <div class="nc-body">
+              <div class="nc-cat">IA & Tecnologia</div>
+              <div class="nc-title">SWAT 3.0 aprende com seu metabolismo: o que muda na prática</div>
+              <p class="nc-excerpt">A nova versão da IA usa aprendizado federado para personalizar dosagens com base no histórico individual de cada usuário ao longo dos meses.</p>
+              <div class="nc-meta">
+                <div class="nc-author"><div class="nc-avatar">W</div>Dra. Wei Zhang</div>
+                <span>28 Mai 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="news-card reveal reveal-delay-1" data-cat="refis" onclick="openArticle('refis2')">
+            <div class="nc-thumb" style="background:linear-gradient(135deg,#1a1000,#2a1e00)">👑
+              <span class="nc-cat-badge" style="background:#FFB800;color:#111">Premium</span>
+            </div>
+            <div class="nc-body">
+              <div class="nc-cat">Refis</div>
+              <div class="nc-title">Premium Pack agora com formulação personalizada por DNA disponível para Ultra</div>
+              <p class="nc-excerpt">Parceria com laboratório de genômica permite criar refis vitamínicos baseados no perfil genético do usuário. Disponível no plano Ultra.</p>
+              <div class="nc-meta">
+                <div class="nc-author"><div class="nc-avatar">P</div>Dra. Priya Nair</div>
+                <span>25 Mai 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="news-card reveal reveal-delay-2" data-cat="eventos" onclick="openArticle('evt2')">
+            <div class="nc-thumb" style="background:linear-gradient(135deg,#0a1a0a,#152015)">🌎
+              <span class="nc-cat-badge" style="background:#22cc66;color:#fff">Global</span>
+            </div>
+            <div class="nc-body">
+              <div class="nc-cat">Eventos</div>
+              <div class="nc-title">Mi Carapanã Pro vence CES 2025 na categoria "Most Innovative Health Product"</div>
+              <p class="nc-excerpt">Na maior feira de tecnologia do mundo em Las Vegas, o produto da Xiaomi impressionou juízes e visitantes com sua proposta disruptiva.</p>
+              <div class="nc-meta">
+                <div class="nc-author"><div class="nc-avatar">X</div>Xiaomi PR</div>
+                <span>20 Mai 2025</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="text-align:center;margin-top:40px">
+          <button class="btn btn-ghost" id="loadMoreBtn" onclick="loadMore()">Carregar mais notícias</button>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="news-sidebar">
+        <div class="sidebar-section reveal">
+          <h4>🔥 Mais lidas</h4>
+          <div class="trending-item" onclick="openArticle('featured')"><div class="ti-num">1</div><div><div class="ti-title">Mi Carapanã Pro bate 2M de pré-cadastros em 72h</div><div class="ti-date">15 Jun 2025</div></div></div>
+          <div class="trending-item" onclick="openArticle('sau1')"><div class="ti-num">2</div><div><div class="ti-title">78% dos brasileiros têm deficiência vitamínica</div><div class="ti-date">5 Jun 2025</div></div></div>
+          <div class="trending-item" onclick="openArticle('ia1')"><div class="ti-num">3</div><div><div class="ti-title">SWAT AI atinge 99,7% de precisão em estudo da UFRJ</div><div class="ti-date">12 Jun 2025</div></div></div>
+          <div class="trending-item" onclick="openArticle('refis1')"><div class="ti-num">4</div><div><div class="ti-title">Novo Sleep Pack promete melhorar sono em 60%</div><div class="ti-date">10 Jun 2025</div></div></div>
+          <div class="trending-item" onclick="openArticle('emp1')"><div class="ti-num">5</div><div><div class="ti-title">Parceria com Dasa cobre o produto em planos de saúde</div><div class="ti-date">1 Jun 2025</div></div></div>
+        </div>
+
+        <div class="sidebar-section reveal">
+          <h4>📧 Newsletter</h4>
+          <p style="font-size:0.82rem;color:var(--text-2);margin-bottom:12px">Receba as últimas notícias direto no seu e-mail.</p>
+          <div class="newsletter-mini">
+            <input type="email" placeholder="Seu e-mail...">
+            <button class="btn btn-primary" style="width:100%;font-size:0.85rem" onclick="alert('Cadastro simulado ✓')">Assinar Newsletter</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section reveal">
+          <h4>🏷 Tópicos</h4>
+          <div class="tag-cloud">
+            <span class="news-tag">#MiCarapanaPro</span>
+            <span class="news-tag">#Xiaomi</span>
+            <span class="news-tag">#HealthTech</span>
+            <span class="news-tag">#SWAT AI</span>
+            <span class="news-tag">#Vitaminas</span>
+            <span class="news-tag">#Biotecnologia</span>
+            <span class="news-tag">#Saúde</span>
+            <span class="news-tag">#IoT</span>
+            <span class="news-tag">#Nanotecnologia</span>
+            <span class="news-tag">#Wearables</span>
+          </div>
+        </div>
+
+        <div class="sidebar-section reveal" style="background:var(--orange);border-color:var(--orange);color:#fff">
+          <h4 style="color:#fff;border-color:rgba(255,255,255,0.3)">🛒 Pré-venda aberta!</h4>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.8);margin-bottom:12px">Garanta o seu com 10% de desconto de lançamento.</p>
+          <a href="store.html" class="btn btn-white" style="width:100%;font-size:0.85rem">Comprar Agora</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Article Modal -->
+<div class="modal-overlay" id="articleModal">
+  <div class="modal-box" style="max-width:680px">
+    <button class="modal-close" id="closeArticleModal">✕</button>
+    <div id="articleContent"></div>
+  </div>
+</div>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2025 Xiaomi Inc. — Notícias fictícias para fins criativos.</span><div style="display:flex;gap:16px"><a href="index.html">Início</a><a href="store.html">Loja</a></div></div></div></footer>
+<script src="script.js"></script>
+<script>
+const articles = {
+  featured: { emoji:'🦟', cat:'Produto', title:'Mi Carapanã Pro entra em fase de pré-venda global com recorde de 2 milhões de cadastros', date:'15 Jun 2025', author:'Redação Xiaomi', body:`<p>O anúncio oficial do Mi Carapanã Pro gerou uma onda sem precedentes de interesse global. Em apenas 72 horas após a divulgação, mais de 2 milhões de pessoas se cadastraram na lista de pré-venda em 47 países — um recorde para qualquer produto da Xiaomi fora do segmento de smartphones.</p><h3>O que impulsionou o interesse?</h3><p>Especialistas de marketing apontam três fatores: (1) a proposta radicalmente inovadora de reposição vitamínica autônoma, (2) o ecossistema já consolidado da Xiaomi Health, e (3) a estratégia de lançamento gradual que gerou meses de especulação online antes do anúncio oficial.</p><p>O CEO Lei Jun declarou em coletiva: "Estamos vendo um nível de interesse que não víamos desde o lançamento do primeiro Redmi. Mas desta vez, não estamos apenas mudando como as pessoas usam tecnologia — estamos mudando como elas cuidam da saúde."</p><h3>Expansão global</h3><p>O lançamento começa no Brasil e se expande para 27 outros países no primeiro trimestre após lançamento. Países da América Latina, Sudeste Asiático e Europa Ocidental são priorizados por terem os maiores índices de carência nutricional combinados com alta penetração de smartphones Xiaomi.</p>` },
+  ia1: { emoji:'🧠', cat:'IA & Tecnologia', title:'SWAT AI alcança 99,7% de precisão em testes independentes da UFRJ', date:'12 Jun 2025', author:'Xiaomi Lab', body:`<p>Um estudo conduzido de forma independente pela Universidade Federal do Rio de Janeiro validou a plataforma de inteligência artificial SWAT do Mi Carapanã Pro. A pesquisa, publicada no Brazilian Journal of Medical Devices, acompanhou 800 participantes por 6 meses.</p><h3>Metodologia</h3><p>O estudo foi duplo-cego: nem os participantes nem os avaliadores sabiam quando o sistema estava operando com IA completa versus com dosagens fixas. Os resultados mostraram que o grupo com IA personalizada apresentou melhora 340% maior nos marcadores nutricionais em comparação ao grupo controle.</p><p>A precisão de 99,7% foi medida comparando as análises do SWAT com exames laboratoriais convencionais. Em 97 dos 100 casos avaliados, a IA identificou corretamente as deficiências antes mesmo dos exames de sangue mostrarem alterações.</p>` },
+  refis1: { emoji:'💊', cat:'Refis', title:'Novo Sleep Pack promete melhorar qualidade do sono em até 60%', date:'10 Jun 2025', author:'Maria Santos', body:`<p>A Xiaomi anunciou hoje o lançamento do Sleep Pack, o quinto tipo de refil para o Mi Carapanã Pro. A formulação combina Melatonina de liberação lenta, Magnésio bisglicinato e L-Triptofano em proporções otimizadas pela IA SWAT.</p><h3>Resultados dos testes</h3><p>Nos testes com 240 voluntários que relatavam dificuldades de sono, 89% observaram melhora na qualidade do sono nas primeiras 2 semanas. O tempo médio para adormecer caiu de 34 minutos para 12 minutos. A duração do sono profundo aumentou 47%.</p><p>O Sleep Pack terá preço sugerido de R$ 119,90 e será compatível com os planos Pro e Ultra. Disponível para pré-venda a partir de julho de 2025.</p>` },
+  evt1: { emoji:'🎉', cat:'Eventos', title:'Xiaomi Health Summit 2025 confirmado para São Paulo', date:'8 Jun 2025', author:'Ricardo Alves', body:`<p>A Xiaomi Brasil confirmou a realização do primeiro Xiaomi Health Summit em São Paulo, com data prevista para os dias 14 e 15 de agosto de 2025, no Centro de Convenções Anhembi.</p><p>O evento reunirá mais de 2.000 participantes, incluindo profissionais de saúde, pesquisadores, investidores e os primeiros usuários beta do Mi Carapanã Pro no Brasil. A programação inclui palestras de Dra. Wei Zhang (criadora do produto), sessões técnicas sobre biotecnologia e demonstrações ao vivo do dispositivo.</p><p>As inscrições abrem em 1º de julho pelo site oficial. Ingressos gratuitos para profissionais de saúde mediante comprovação de CRM/CRF.</p>` },
+};
+
+const modal = document.getElementById('articleModal');
+const closeBtn = document.getElementById('closeArticleModal');
+function openArticle(id) {
+  const art = articles[id];
+  if (!art) return;
+  document.getElementById('articleContent').innerHTML = `
+    <div class="art-modal-body">
+      <div class="art-modal-thumb">${art.emoji}</div>
+      <div class="art-modal-cat">${art.cat}</div>
+      <div class="art-modal-title">${art.title}</div>
+      <div class="art-modal-meta">📅 ${art.date} · ✍️ ${art.author}</div>
+      ${art.body}
+    </div>`;
+  modal.classList.add('open'); document.body.style.overflow = 'hidden';
+}
+closeBtn.addEventListener('click', () => { modal.classList.remove('open'); document.body.style.overflow = ''; });
+modal.addEventListener('click', e => { if (e.target === modal) { modal.classList.remove('open'); document.body.style.overflow = ''; } });
+
+function filterNews(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.news-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+function loadMore() {
+  const btn = document.getElementById('loadMoreBtn');
+  btn.textContent = 'Carregando...';
+  setTimeout(() => { btn.textContent = 'Você está em dia! Todas as notícias foram carregadas.'; btn.disabled = true; btn.style.opacity = '0.5'; }, 1200);
+}
+</script>
+</body>
+</html>

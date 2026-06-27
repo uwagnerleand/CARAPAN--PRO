@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Central de Suporte — Mi Carapanã Pro | Xiaomi</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.sup-hero { background:var(--black); color:#fff; padding:100px 0 60px; text-align:center; position:relative; overflow:hidden; }
+.sup-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 70% 50%,rgba(255,105,0,0.14),transparent 55%); pointer-events:none; }
+.sup-hero .tag { background:rgba(255,105,0,0.2); border-color:rgba(255,105,0,0.4); margin-bottom:16px; }
+.sup-hero h1 { font-size:clamp(2rem,4.5vw,3.2rem); font-weight:900; letter-spacing:-0.03em; margin-bottom:12px; }
+.sup-hero p { color:rgba(255,255,255,0.5); font-size:0.97rem; max-width:520px; margin:0 auto 28px; line-height:1.7; }
+.sup-search-wrap { max-width:480px; margin:0 auto; display:flex; gap:10px; }
+.sup-search { flex:1; padding:14px 20px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.18); border-radius:var(--r-full); color:#fff; font-size:0.95rem; font-family:var(--font); outline:none; transition:all var(--t); }
+.sup-search::placeholder { color:rgba(255,255,255,0.35); }
+.sup-search:focus { background:rgba(255,255,255,0.15); border-color:var(--orange); }
+
+.breadcrumb-bar { background:var(--bg-2); border-bottom:1px solid var(--border); }
+.breadcrumb { display:flex; align-items:center; font-size:0.78rem; padding:10px 0; }
+.breadcrumb a { color:var(--text-3); padding:2px 6px; border-radius:4px; transition:color var(--t-fast); }
+.breadcrumb a:hover { color:var(--orange); }
+.bc-sep { color:var(--text-3); opacity:0.35; padding:0 2px; font-size:0.65rem; }
+.bc-current { color:var(--text); font-weight:500; padding:2px 6px; }
+
+/* Tabs */
+.sup-tabs { background:var(--bg-2); border-bottom:1px solid var(--border); position:sticky; top:64px; z-index:100; }
+.sup-tabs-inner { display:flex; gap:0; overflow-x:auto; }
+.sup-tab { padding:14px 22px; font-size:0.875rem; font-weight:600; color:var(--text-3); cursor:pointer; border-bottom:2px solid transparent; transition:all var(--t-fast); white-space:nowrap; background:none; border-left:none; border-right:none; border-top:none; }
+.sup-tab:hover { color:var(--text); }
+.sup-tab.active { color:var(--orange); border-bottom-color:var(--orange); }
+
+/* Tab panels */
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+
+/* Contact Cards */
+.contact-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:48px; }
+.contact-card { background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r-lg); padding:28px; text-align:center; transition:all var(--t); }
+.contact-card:hover { border-color:rgba(255,105,0,0.3); transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+.cc-icon { font-size:2rem; margin-bottom:14px; }
+.contact-card h3 { font-size:1rem; font-weight:700; margin-bottom:8px; }
+.contact-card p { font-size:0.83rem; color:var(--text-2); margin-bottom:16px; line-height:1.5; }
+.contact-card .cc-info { font-size:0.82rem; font-weight:600; color:var(--orange); }
+
+/* Form */
+.contact-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.form-group { display:flex; flex-direction:column; gap:6px; }
+.form-group.full { grid-column:1/-1; }
+.form-group label { font-size:0.82rem; font-weight:600; color:var(--text-2); }
+.form-input { padding:12px 16px; background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r); color:var(--text); font-size:0.9rem; font-family:var(--font); outline:none; transition:all var(--t-fast); }
+.form-input:focus { border-color:var(--orange); background:var(--orange-light); }
+.form-input::placeholder { color:var(--text-3); }
+textarea.form-input { resize:vertical; min-height:120px; }
+select.form-input { cursor:pointer; }
+
+/* Chat */
+.chat-wrap { border:1px solid var(--border); border-radius:var(--r-xl); overflow:hidden; }
+.chat-header { background:var(--black); color:#fff; padding:16px 20px; display:flex; align-items:center; gap:12px; }
+.chat-avatar { width:40px; height:40px; background:var(--orange); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+.chat-agent-info h4 { font-size:0.9rem; font-weight:700; }
+.chat-online { font-size:0.7rem; color:#22cc66; display:flex; align-items:center; gap:4px; }
+.chat-online::before { content:''; width:6px; height:6px; background:#22cc66; border-radius:50%; }
+.chat-messages { height:320px; padding:20px; display:flex; flex-direction:column; gap:12px; overflow-y:auto; background:var(--bg); }
+.chat-msg { max-width:75%; display:flex; flex-direction:column; gap:4px; }
+.chat-msg.bot { align-self:flex-start; }
+.chat-msg.user { align-self:flex-end; }
+.chat-bubble { padding:10px 14px; border-radius:16px; font-size:0.85rem; line-height:1.5; }
+.chat-msg.bot .chat-bubble { background:var(--bg-2); border:1px solid var(--border); color:var(--text); border-bottom-left-radius:4px; }
+.chat-msg.user .chat-bubble { background:var(--orange); color:#fff; border-bottom-right-radius:4px; }
+.chat-time { font-size:0.65rem; color:var(--text-3); padding:0 4px; }
+.chat-msg.user .chat-time { text-align:right; }
+.chat-input-row { display:flex; gap:10px; padding:14px 16px; border-top:1px solid var(--border); background:var(--bg-2); }
+.chat-input { flex:1; padding:10px 14px; background:var(--bg); border:1px solid var(--border); border-radius:var(--r-full); color:var(--text); font-size:0.875rem; font-family:var(--font); outline:none; transition:border-color var(--t-fast); }
+.chat-input:focus { border-color:var(--orange); }
+.chat-send { padding:10px 18px; background:var(--orange); color:#fff; border-radius:var(--r-full); font-size:0.85rem; font-weight:600; border:none; cursor:pointer; transition:all var(--t-fast); flex-shrink:0; }
+.chat-send:hover { background:var(--orange-dark); }
+
+/* Tutorials */
+.tutorials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.tutorial-card { background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; transition:all var(--t); }
+.tutorial-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); border-color:rgba(255,105,0,0.25); }
+.tutorial-thumb { height:130px; display:flex; align-items:center; justify-content:center; font-size:3rem; background:linear-gradient(135deg,var(--bg-3),var(--bg-2)); position:relative; cursor:pointer; }
+.tutorial-play { position:absolute; width:44px; height:44px; background:rgba(0,0,0,0.5); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; color:#fff; opacity:0; transition:opacity var(--t); }
+.tutorial-thumb:hover .tutorial-play { opacity:1; }
+.tutorial-body { padding:16px; }
+.tut-cat { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--orange); margin-bottom:6px; }
+.tutorial-card h4 { font-size:0.9rem; font-weight:700; margin-bottom:6px; }
+.tutorial-card p { font-size:0.78rem; color:var(--text-2); line-height:1.5; }
+.tut-meta { display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:0.72rem; color:var(--text-3); }
+
+/* Warranty */
+.warranty-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:32px; }
+.warranty-card { background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r-lg); padding:24px; }
+.warranty-card h3 { font-size:1rem; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.warranty-card ul { list-style:none; padding:0; display:flex; flex-direction:column; gap:8px; }
+.warranty-card ul li { font-size:0.85rem; color:var(--text-2); display:flex; align-items:flex-start; gap:8px; }
+.warranty-card ul li::before { content:'✓'; color:var(--orange); font-weight:700; flex-shrink:0; margin-top:1px; }
+.warranty-timeline { display:flex; flex-direction:column; gap:0; border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; }
+.wt-row { display:grid; grid-template-columns:140px 1fr; gap:0; }
+.wt-row:not(:last-child) { border-bottom:1px solid var(--border); }
+.wt-period { padding:14px 18px; background:var(--bg-2); font-size:0.85rem; font-weight:700; color:var(--orange); display:flex; align-items:center; }
+.wt-desc { padding:14px 18px; font-size:0.85rem; color:var(--text-2); display:flex; align-items:center; }
+
+@media(max-width:900px){ .contact-grid{grid-template-columns:1fr} .tutorials-grid{grid-template-columns:1fr 1fr} .warranty-grid{grid-template-columns:1fr} }
+@media(max-width:600px){ .tutorials-grid{grid-template-columns:1fr} .contact-form-grid{grid-template-columns:1fr} .wt-row{grid-template-columns:1fr} .wt-period{border-bottom:1px solid var(--border)} }
+</style>
+</head>
+<body>
+<div class="page-loader" id="pageLoader"><div class="loader-brand">Mi Carapanã <span>Pro</span></div><div class="loader-track"><div class="loader-fill"></div></div></div>
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">mi</div>Xiaomi Health</a>
+    <ul class="nav-menu">
+      <li class="nav-item-dropdown"><a href="#" class="nav-trigger">Produto <span class="nav-chevron">▾</span></a><div class="nav-dropdown"><a href="index.html#como-funciona"><span class="nd-icon">⚙️</span>Como Funciona</a><a href="index.html#refis"><span class="nd-icon">💊</span>Refis</a><a href="index.html#planos"><span class="nd-icon">📋</span>Planos</a><hr class="nav-dropdown-sep"><a href="store.html"><span class="nd-icon">🛒</span>Comprar</a></div></li>
+      <li class="nav-item-dropdown"><a href="#" class="nav-trigger">Explorar <span class="nav-chevron">▾</span></a><div class="nav-dropdown"><a href="swot.html"><span class="nd-icon">📊</span>Análise SWOT</a><a href="historia.html"><span class="nd-icon">🕐</span>Como Foi Criado</a><a href="dashboard.html"><span class="nd-icon">📈</span>Dashboard</a><a href="simulador.html"><span class="nd-icon">🎯</span>Simulador</a></div></li>
+      <li><a href="noticias.html">Notícias</a></li><li><a href="suporte.html" style="color:var(--orange)">Suporte</a></li><li><a href="tech.html">Docs</a></li>
+      <li><a href="store.html" class="btn-nav">Comprar</a></li>
+    </ul>
+    <div class="nav-actions"><button class="search-btn" id="searchBtn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-section">Navegação</div>
+  <a href="index.html">🏠 Início</a><a href="swot.html">📊 SWOT</a><a href="historia.html">🕐 História</a>
+  <div class="mm-section">Mais</div>
+  <a href="noticias.html">📰 Notícias</a><a href="suporte.html" style="color:var(--orange)">🆘 Suporte</a><a href="tech.html">📄 Docs</a><a href="store.html" style="color:var(--orange);font-weight:700">🛒 Comprar</a>
+</div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span class="s-icon">🔍</span><input type="text" class="s-input" placeholder="Buscar..." id="searchInput" autocomplete="off"><button class="s-close" id="searchClose">✕</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="sup-hero">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="tag">Central de Ajuda</div>
+    <h1>Como podemos<br><span style="color:var(--orange)">te ajudar?</span></h1>
+    <p>Encontre respostas rápidas, tutoriais, informações de garantia ou fale diretamente com nossa equipe.</p>
+    <div class="sup-search-wrap">
+      <input type="text" class="sup-search" placeholder="Buscar ajuda... ex: 'trocar refil'">
+      <button class="btn btn-primary" style="flex-shrink:0">Buscar</button>
+    </div>
+  </div>
+</div>
+<div class="breadcrumb-bar"><div class="container"><div class="breadcrumb"><a href="index.html">Início</a><span class="bc-sep">›</span><span class="bc-current">Suporte</span></div></div></div>
+
+<!-- Tabs -->
+<div class="sup-tabs">
+  <div class="container">
+    <div class="sup-tabs-inner">
+      <button class="sup-tab active" data-tab="faq">❓ Perguntas Frequentes</button>
+      <button class="sup-tab" data-tab="tutoriais">🎥 Tutoriais</button>
+      <button class="sup-tab" data-tab="manuais">📄 Manuais</button>
+      <button class="sup-tab" data-tab="garantia">🛡️ Garantia</button>
+      <button class="sup-tab" data-tab="contato">📩 Contato</button>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="tab-panel active" id="tab-faq">
+  <section class="section-py">
+    <div class="container">
+      <div class="section-header"><div class="tag">FAQ</div><h2>Perguntas<br><span class="text-gradient">Frequentes</span></h2></div>
+      <div class="faq-list">
+        <div class="faq-item"><button class="faq-q">O Mi Carapanã Pro dói durante a picada? <span class="faq-arrow">▾</span></button><div class="faq-a"><p>Absolutamente não. A probóscide tem diâmetro de 7 micrômetros — 10 vezes menor que um fio de cabelo humano. As terminações nervosas da pele humana simplesmente não conseguem detectar algo tão fino. Em nossos testes com 420 voluntários, 97% relataram que não perceberam absolutamente nada durante as aplicações noturnas.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Como o dispositivo sabe qual vitamina eu preciso? <span class="faq-arrow">▾</span></button><div class="faq-a"><p>A pulseira Xiaomi Health Band coleta dados biométricos contínuos (FC, SpO2, temperatura, qualidade do sono). Esses dados são analisados pela plataforma SWAT que correlaciona os padrões com indicadores nutricionais. Ao longo do tempo, o sistema aprende seu perfil individual e aumenta a precisão progressivamente.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Com que frequência as vitaminas são aplicadas? <span class="faq-arrow">▾</span></button><div class="faq-a"><p>A frequência é configurável no app (1x a 3x por noite) e gerenciada automaticamente pela IA baseada na sua necessidade. O sistema sempre aplica durante o sono profundo, quando a absorção de nutrientes é máxima e a percepção sensorial é mínima. Em média, são 1-2 aplicações por noite.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Como troco o refil quando acaba? <span class="faq-arrow">▾</span></button><div class="faq-a"><p>O processo é simples: (1) O app notifica quando o refil está abaixo de 15%. (2) Aproxime o novo refil do orifício traseiro do mosquito. (3) O encaixe magnético confirma com um clique audível. (4) Aguarde 30 segundos para calibração automática. Sem ferramentas, sem bagunça. O refil usado pode ser devolvido na Xiaomi Store para reciclagem.</p></div></div>
+        <div class="faq-item"><button class="faq-q">O dispositivo é seguro para crianças e animais? <span class="faq-arrow">▾</span></button><div class="faq-a"><p>O Mi Carapanã Pro usa identificação biométrica de 3 fatores para garantir que apenas usuários cadastrados sejam atendidos. O sistema não aplica nada em pessoas não cadastradas, crianças ou animais. Há também uma funcionalidade "Modo Seguro" que desativa o voo quando detecta a presença de animais de estimação via câmera infravermelha.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Posso usar durante a gravidez? <span class="faq-arrow">▾</span></button><div class="faq-a"><p>Sim, com a ativação do "Modo Gestação" no app. Neste modo, o sistema ajusta automaticamente as dosagens para os valores seguros recomendados para gestantes (ácido fólico, ferro, DHA). Recomendamos sempre informar ao seu obstetra sobre o uso do produto durante a gestação.</p></div></div>
+        <div class="faq-item"><button class="faq-q">O que acontece se a internet cair? <span class="faq-arrow">▾</span></button><div class="faq-a"><p>O dispositivo armazena até 72h de instruções localmente no chip SWAT-X2. Mesmo sem conexão, ele continua operando com a última programação recebida. Quando a conexão é restaurada, os dados são sincronizados automaticamente e o sistema se recalibra.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Qual é o prazo de entrega para pré-venda? <span class="faq-arrow">▾</span></button><div class="faq-a"><p>As unidades da pré-venda serão entregues no 3º trimestre de 2025 por ordem de compra. Clientes pré-venda têm prioridade garantida sobre vendas regulares e receberão 1 refil Energy Pack grátis como bônus de pré-lançamento.</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- TUTORIAIS -->
+<div class="tab-panel" id="tab-tutoriais">
+  <section class="section-py">
+    <div class="container">
+      <div class="section-header"><div class="tag">Tutoriais</div><h2>Aprenda a usar<br><span class="text-gradient">em minutos</span></h2></div>
+      <div class="tutorials-grid">
+        <div class="tutorial-card reveal">
+          <div class="tutorial-thumb">📦<div class="tutorial-play">▶</div></div>
+          <div class="tutorial-body"><div class="tut-cat">Primeiros Passos</div><h4>Configuração inicial do Mi Carapanã Pro</h4><p>Do unboxing ao primeiro uso em menos de 15 minutos. Guia completo passo a passo.</p><div class="tut-meta"><span>⏱ 8 min</span><span>👁 124k views</span></div></div>
+        </div>
+        <div class="tutorial-card reveal reveal-delay-1">
+          <div class="tutorial-thumb">💊<div class="tutorial-play">▶</div></div>
+          <div class="tutorial-body"><div class="tut-cat">Manutenção</div><h4>Como trocar o refil em 30 segundos</h4><p>O processo de troca magnética é simples mas tem detalhes importantes. Veja como fazer certo.</p><div class="tut-meta"><span>⏱ 3 min</span><span>👁 89k views</span></div></div>
+        </div>
+        <div class="tutorial-card reveal reveal-delay-2">
+          <div class="tutorial-thumb">👥<div class="tutorial-play">▶</div></div>
+          <div class="tutorial-body"><div class="tut-cat">Usuários</div><h4>Adicionando membros da família</h4><p>Configure perfis individuais para cada membro com dosagens personalizadas.</p><div class="tut-meta"><span>⏱ 5 min</span><span>👁 67k views</span></div></div>
+        </div>
+        <div class="tutorial-card reveal">
+          <div class="tutorial-thumb">📱<div class="tutorial-play">▶</div></div>
+          <div class="tutorial-body"><div class="tut-cat">Aplicativo</div><h4>Entendendo seus relatórios de saúde</h4><p>Como interpretar os dados do dashboard e usar as informações para melhorar sua saúde.</p><div class="tut-meta"><span>⏱ 12 min</span><span>👁 54k views</span></div></div>
+        </div>
+        <div class="tutorial-card reveal reveal-delay-1">
+          <div class="tutorial-thumb">🔋<div class="tutorial-play">▶</div></div>
+          <div class="tutorial-body"><div class="tut-cat">Energia</div><h4>Maximizando a autonomia da bateria</h4><p>Dicas para otimizar o carregamento e aumentar a vida útil da bateria BioGen.</p><div class="tut-meta"><span>⏱ 6 min</span><span>👁 41k views</span></div></div>
+        </div>
+        <div class="tutorial-card reveal reveal-delay-2">
+          <div class="tutorial-thumb">🔧<div class="tutorial-play">▶</div></div>
+          <div class="tutorial-body"><div class="tut-cat">Solução de Problemas</div><h4>O que fazer se o mosquito não conectar</h4><p>Resolva os problemas mais comuns de conectividade em menos de 5 minutos.</p><div class="tut-meta"><span>⏱ 7 min</span><span>👁 38k views</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MANUAIS -->
+<div class="tab-panel" id="tab-manuais">
+  <section class="section-py">
+    <div class="container">
+      <div class="section-header"><div class="tag">Documentação</div><h2>Manuais e<br><span class="text-gradient">Guias Oficiais</span></h2></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto">
+        <div class="download-card reveal"><div class="dl-icon">📄</div><div class="dl-info"><h4>Manual do Usuário v2.1</h4><p>PDF · 8.4MB · Português</p></div><button class="btn btn-primary dl-btn" style="flex-shrink:0" onclick="alert('Download simulado')">📥</button></div>
+        <div class="download-card reveal reveal-delay-1"><div class="dl-icon">⚡</div><div class="dl-info"><h4>Guia de Início Rápido</h4><p>PDF · 1.2MB · Português</p></div><button class="btn btn-outline dl-btn" style="flex-shrink:0" onclick="alert('Download simulado')">📥</button></div>
+        <div class="download-card reveal"><div class="dl-icon">💊</div><div class="dl-info"><h4>Guia de Refis e Vitaminas</h4><p>PDF · 2.8MB · Português</p></div><button class="btn btn-outline dl-btn" style="flex-shrink:0" onclick="alert('Download simulado')">📥</button></div>
+        <div class="download-card reveal reveal-delay-1"><div class="dl-icon">🔒</div><div class="dl-info"><h4>Política de Privacidade</h4><p>PDF · 0.9MB · Português</p></div><button class="btn btn-outline dl-btn" style="flex-shrink:0" onclick="alert('Download simulado')">📥</button></div>
+        <div class="download-card reveal" style="grid-column:1/-1"><div class="dl-icon">🔧</div><div class="dl-info"><h4>Documentação Técnica Completa</h4><p>Arquitetura, specs, API e certificações · Ver online</p></div><a href="tech.html" class="btn btn-primary dl-btn" style="flex-shrink:0">Ver →</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- GARANTIA -->
+<div class="tab-panel" id="tab-garantia">
+  <section class="section-py">
+    <div class="container">
+      <div class="section-header"><div class="tag">Proteção total</div><h2>Garantia<br><span class="text-gradient">Mi Carapanã Pro</span></h2><p>Compramos com confiança ou devolvemos seu dinheiro. Simples assim.</p></div>
+      <div class="warranty-grid">
+        <div class="warranty-card reveal"><h3>✅ O que está coberto</h3><ul><li>Defeitos de fabricação do hardware</li><li>Falhas no sistema de microinjeção</li><li>Problemas de conectividade (BLE/Wi-Fi)</li><li>Defeitos na bateria BioGen nos primeiros 2 anos</li><li>Danos causados por falha do firmware</li><li>Substituição das asas (até 18 meses)</li></ul></div>
+        <div class="warranty-card reveal reveal-delay-1"><h3>❌ O que não está coberto</h3><ul><li>Danos por queda ou impacto físico</li><li>Submersão em água (o produto é IPX4)</li><li>Uso com refis não certificados Xiaomi</li><li>Danos causados por modificações não autorizadas</li><li>Desgaste natural após o período de garantia</li><li>Arranhões e marcas estéticas de uso</li></ul></div>
+      </div>
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:16px">Cobertura por período</h3>
+      <div class="warranty-timeline reveal">
+        <div class="wt-row"><div class="wt-period">0–30 dias</div><div class="wt-desc">Devolução completa sem perguntas — 100% do valor reembolsado</div></div>
+        <div class="wt-row"><div class="wt-period">1–12 meses</div><div class="wt-desc">Garantia total: troca do produto ou reparo sem custo</div></div>
+        <div class="wt-row"><div class="wt-period">1–2 anos</div><div class="wt-desc">Garantia de hardware (exceto bateria e asas)</div></div>
+        <div class="wt-row"><div class="wt-period">2–7 anos</div><div class="wt-desc">Suporte técnico e peças de reposição disponíveis</div></div>
+      </div>
+      <div class="info-box" style="margin-top:24px"><p>🔧 <strong>Assistência técnica:</strong> Leve seu dispositivo a qualquer Xiaomi Store autorizada ou solicite coleta em domicílio pelo app (disponível para capitais e regiões metropolitanas).</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTATO -->
+<div class="tab-panel" id="tab-contato">
+  <section class="section-py">
+    <div class="container">
+      <div class="section-header"><div class="tag">Fale conosco</div><h2>Entre em<br><span class="text-gradient">Contato</span></h2></div>
+      <div class="contact-grid">
+        <div class="contact-card reveal"><div class="cc-icon">💬</div><h3>Chat ao Vivo</h3><p>Fale com um especialista agora. Tempo médio de resposta: 2 minutos.</p><div class="cc-info">Disponível 24/7</div></div>
+        <div class="contact-card reveal reveal-delay-1"><div class="cc-icon">📧</div><h3>E-mail de Suporte</h3><p>Para questões detalhadas. Respondemos em até 4 horas úteis.</p><div class="cc-info">suporte@xiaomi.com.br</div></div>
+        <div class="contact-card reveal reveal-delay-2"><div class="cc-icon">📞</div><h3>Central Telefônica</h3><p>Segunda a Sábado, das 8h às 20h (horário de Brasília).</p><div class="cc-info">0800 001 2025</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
+        <div class="reveal">
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:20px">Formulário de Atendimento</h3>
+          <form onsubmit="return handleSupForm(event)">
+            <div class="contact-form-grid">
+              <div class="form-group"><label>Nome completo</label><input type="text" class="form-input" placeholder="Seu nome" required></div>
+              <div class="form-group"><label>E-mail</label><input type="email" class="form-input" placeholder="seu@email.com" required></div>
+              <div class="form-group"><label>Assunto</label>
+                <select class="form-input">
+                  <option>Problema técnico</option><option>Dúvida sobre o produto</option><option>Garantia e troca</option><option>Pedido e entrega</option><option>Refis e vitaminas</option><option>Outro</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Número do pedido (opcional)</label><input type="text" class="form-input" placeholder="MCP-XXXX-XXXX"></div>
+              <div class="form-group full"><label>Descreva sua dúvida ou problema</label><textarea class="form-input" placeholder="Descreva em detalhes..." required></textarea></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:16px;width:100%">Enviar Mensagem</button>
+          </form>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:20px">Chat ao Vivo</h3>
+          <div class="chat-wrap">
+            <div class="chat-header">
+              <div class="chat-avatar">🤖</div>
+              <div class="chat-agent-info"><h4>ARIA — Assistente Xiaomi</h4><div class="chat-online">Online agora</div></div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="chat-msg bot"><div class="chat-bubble">Olá! 👋 Sou a ARIA, assistente virtual da Xiaomi. Como posso te ajudar hoje?</div><div class="chat-time">Agora</div></div>
+              <div class="chat-msg bot"><div class="chat-bubble">Você pode me perguntar sobre instalação, refis, garantia, planos ou qualquer dúvida sobre o Mi Carapanã Pro!</div><div class="chat-time">Agora</div></div>
+            </div>
+            <div class="chat-input-row">
+              <input type="text" class="chat-input" id="chatInput" placeholder="Digite sua mensagem..." onkeydown="if(event.key==='Enter')sendChat()">
+              <button class="chat-send" onclick="sendChat()">Enviar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2025 Xiaomi Inc. — Produto fictício para fins criativos.</span><div style="display:flex;gap:16px"><a href="index.html">Início</a><a href="tech.html">Docs</a><a href="store.html">Loja</a></div></div></div></footer>
+
+<script src="script.js"></script>
+<script>
+// Tabs
+document.querySelectorAll('.sup-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.sup-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+// Form
+function handleSupForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.textContent = '✓ Mensagem enviada!';
+  btn.style.background = '#22cc66';
+  e.target.reset();
+  setTimeout(() => { btn.textContent = 'Enviar Mensagem'; btn.style.background = ''; }, 4000);
+  return false;
+}
+
+// Chat
+const chatReplies = {
+  'refil': 'Os refis têm encaixe magnético — basta aproximar do orifício traseiro e aguardar o clique! Quer saber quais refis combinam com seu perfil?',
+  'dói': 'A picada é completamente indolor! A probóscide tem 7 micrômetros de espessura, bem abaixo do que as terminações nervosas conseguem detectar. 99,7% dos usuários não sentem nada.',
+  'garantia': 'O Mi Carapanã Pro tem 2 anos de garantia total. Em até 30 dias da compra, devolução completa sem perguntas! Precisa acionar a garantia?',
+  'preço': 'O plano Basic começa em R$ 599,90 com 1 mosquito e até 2 usuários. O Pro (mais vendido!) é R$ 1.299,90 com 3 mosquitos. Quer ver o simulador de plano?',
+  'app': 'O app Xiaomi Health está disponível para iOS 14+ e Android 10+. Permite monitorar vitaminas, configurar horários e ver relatórios de saúde em tempo real!',
+  'entrega': 'Pré-vendas serão entregues no 3º trimestre de 2025, por ordem de compra. Você receberá 1 refil Energy Pack grátis como bônus!',
+};
+const defaultReply = 'Entendido! Vou verificar isso para você. Enquanto isso, você pode checar nossa seção de FAQ ou acessar a documentação técnica. Posso te ajudar com mais alguma coisa?';
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  const msgs = document.getElementById('chatMessages');
+  const now = new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  msgs.innerHTML += `<div class="chat-msg user"><div class="chat-bubble">${msg}</div><div class="chat-time">${now}</div></div>`;
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => {
+    const lower = msg.toLowerCase();
+    const reply = Object.keys(chatReplies).find(k => lower.includes(k));
+    msgs.innerHTML += `<div class="chat-msg bot"><div class="chat-bubble">${reply ? chatReplies[reply] : defaultReply}</div><div class="chat-time">${now}</div></div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 900);
+}
+</script>
+</body>
+</html>

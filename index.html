@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Mi Carapanã Pro — O primeiro mosquito biotecnológico inteligente do mundo. Repõe vitaminas enquanto você dorme. Tecnologia Xiaomi SWAT.">
+<meta property="og:title" content="Mi Carapanã Pro | Xiaomi">
+<meta property="og:description" content="O futuro da saúde chegou. Biotecnologia Xiaomi que cuida de você 24h.">
+<title>Mi Carapanã Pro | Xiaomi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-brand">Mi Carapanã <span>Pro</span></div>
+  <div class="loader-track"><div class="loader-fill"></div></div>
+</div>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">mi</div>
+      Xiaomi Health
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li class="nav-item-dropdown">
+        <a href="#" class="nav-trigger">Produto <span class="nav-chevron">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="#como-funciona"><span class="nd-icon">⚙️</span>Como Funciona</a>
+          <a href="#refis"><span class="nd-icon">💊</span>Refis</a>
+          <a href="#aplicativo"><span class="nd-icon">📱</span>Aplicativo</a>
+          <a href="#planos"><span class="nd-icon">📋</span>Planos</a>
+          <hr class="nav-dropdown-sep">
+          <a href="store.html"><span class="nd-icon">🛒</span>Comprar Agora</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown">
+        <a href="#" class="nav-trigger">Explorar <span class="nav-chevron">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="swot.html"><span class="nd-icon">📊</span>Análise SWOT</a>
+          <a href="historia.html"><span class="nd-icon">🕐</span>Como Foi Criado</a>
+          <a href="dashboard.html"><span class="nd-icon">📈</span>Dashboard Demo</a>
+          <a href="simulador.html"><span class="nd-icon">🎯</span>Simulador de Plano</a>
+        </div>
+      </li>
+      <li><a href="noticias.html">Notícias</a></li>
+      <li><a href="suporte.html">Suporte</a></li>
+      <li><a href="tech.html">Docs</a></li>
+      <li><a href="store.html" class="btn-nav">Comprar</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="search-btn" id="searchBtn" title="Buscar (Ctrl+K)">🔍</button>
+      <button class="theme-toggle" id="themeToggle" title="Alternar tema">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-section">Produto</div>
+  <a href="#como-funciona">⚙️ Como Funciona</a>
+  <a href="#refis">💊 Refis</a>
+  <a href="#aplicativo">📱 Aplicativo</a>
+  <a href="#planos">📋 Planos</a>
+  <div class="mm-section">Explorar</div>
+  <a href="swot.html">📊 Análise SWOT</a>
+  <a href="historia.html">🕐 Como Foi Criado</a>
+  <a href="dashboard.html">📈 Dashboard Demo</a>
+  <a href="simulador.html">🎯 Simulador de Plano</a>
+  <div class="mm-section">Mais</div>
+  <a href="noticias.html">📰 Notícias</a>
+  <a href="suporte.html">🆘 Suporte</a>
+  <a href="tech.html">📄 Documentação</a>
+  <a href="store.html" style="color:var(--orange);font-weight:700">🛒 Comprar Agora</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <canvas id="particlesCanvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="tag">✦ Pré-venda disponível</div>
+      <h1 class="hero-title">
+        Mi Carapanã<br><span class="orange">Pro</span>
+      </h1>
+      <p class="hero-subtitle">O primeiro mosquito inteligente do mundo capaz de cuidar da sua saúde enquanto você dorme. Nanotecnologia + IA Xiaomi.</p>
+      <div class="hero-cta">
+        <a href="store.html" class="btn btn-primary">Comprar Agora</a>
+        <a href="#video" class="play-link">
+          <div class="play-circle">▶</div>
+          Assistir Vídeo
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-val" data-count="99">0</div>
+          <div class="hero-stat-label">% de precisão vitamínica</div>
+        </div>
+        <div>
+          <div class="hero-stat-val" data-count="12">0</div>
+          <div class="hero-stat-label">vitaminas monitoradas</div>
+        </div>
+        <div>
+          <div class="hero-stat-val" data-count="6">0</div>
+          <div class="hero-stat-label">usuários simultâneos</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="mosquito-wrap">
+        <div class="mosquito-glow"></div>
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <svg class="mosquito-svg" width="260" height="260" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#1f1f1f"/>
+              <stop offset="100%" style="stop-color:#111"/>
+            </linearGradient>
+            <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#FF6900;stop-opacity:0.15"/>
+              <stop offset="100%" style="stop-color:#FF9500;stop-opacity:0.05"/>
+            </linearGradient>
+          </defs>
+          <!-- Abdomen -->
+          <ellipse cx="100" cy="118" rx="13" ry="42" fill="url(#bodyGrad)" stroke="#FF6900" stroke-width="1.2" filter="url(#glow)"/>
+          <line x1="88" y1="95" x2="112" y2="95" stroke="#FF6900" stroke-width="0.5" opacity="0.4"/>
+          <line x1="88" y1="107" x2="112" y2="107" stroke="#FF6900" stroke-width="0.5" opacity="0.4"/>
+          <line x1="88" y1="119" x2="112" y2="119" stroke="#FF6900" stroke-width="0.5" opacity="0.4"/>
+          <line x1="88" y1="131" x2="112" y2="131" stroke="#FF6900" stroke-width="0.5" opacity="0.4"/>
+          <!-- Thorax -->
+          <ellipse cx="100" cy="74" rx="18" ry="22" fill="url(#bodyGrad)" stroke="#FF6900" stroke-width="1.5" filter="url(#glow)"/>
+          <!-- Head -->
+          <circle cx="100" cy="48" r="15" fill="url(#bodyGrad)" stroke="#FF6900" stroke-width="1.5" filter="url(#glow)"/>
+          <!-- Eyes -->
+          <circle cx="91" cy="44" r="5.5" fill="#FF6900" opacity="0.9" filter="url(#glow)"/>
+          <circle cx="109" cy="44" r="5.5" fill="#FF6900" opacity="0.9" filter="url(#glow)"/>
+          <circle cx="91" cy="44" r="2.5" fill="#FFB800"/>
+          <circle cx="109" cy="44" r="2.5" fill="#FFB800"/>
+          <!-- Proboscis -->
+          <line x1="100" y1="63" x2="100" y2="22" stroke="#FF6900" stroke-width="1.8" stroke-linecap="round" filter="url(#glow)"/>
+          <circle cx="100" cy="20" r="2.5" fill="#FF9500" filter="url(#glow)"/>
+          <!-- Antennae -->
+          <path d="M94 38 Q76 18 62 8" stroke="#FF6900" stroke-width="1.2" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+          <path d="M106 38 Q124 18 138 8" stroke="#FF6900" stroke-width="1.2" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+          <circle cx="62" cy="8" r="3" fill="#FF6900" filter="url(#glow)"/>
+          <circle cx="138" cy="8" r="3" fill="#FF6900" filter="url(#glow)"/>
+          <!-- Wings left -->
+          <path d="M89 72 Q52 28 22 55" stroke="#FF6900" stroke-width="1" fill="url(#wingGrad)" stroke-opacity="0.7" filter="url(#glow)"/>
+          <path d="M89 82 Q58 50 36 72" stroke="#FF9500" stroke-width="0.7" fill="url(#wingGrad)" stroke-opacity="0.4"/>
+          <!-- Wings right -->
+          <path d="M111 72 Q148 28 178 55" stroke="#FF6900" stroke-width="1" fill="url(#wingGrad)" stroke-opacity="0.7" filter="url(#glow)"/>
+          <path d="M111 82 Q142 50 164 72" stroke="#FF9500" stroke-width="0.7" fill="url(#wingGrad)" stroke-opacity="0.4"/>
+          <!-- Legs -->
+          <path d="M90 87 Q68 94 52 100" stroke="#555" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M90 98 Q66 109 48 116" stroke="#555" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M90 112 Q70 124 55 134" stroke="#555" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M110 87 Q132 94 148 100" stroke="#555" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M110 98 Q134 109 152 116" stroke="#555" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M110 112 Q130 124 145 134" stroke="#555" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <!-- Chip -->
+          <rect x="93" y="77" width="14" height="10" rx="2" fill="none" stroke="#FF6900" stroke-width="0.8" opacity="0.7"/>
+          <rect x="97" y="80" width="6" height="4" rx="1" fill="#FF6900" opacity="0.4"/>
+          <!-- Circuit lines on thorax -->
+          <path d="M100 68 L100 64 L94 64" stroke="#FF6900" stroke-width="0.5" fill="none" opacity="0.5"/>
+          <path d="M100 68 L100 64 L106 64" stroke="#FF6900" stroke-width="0.5" fill="none" opacity="0.5"/>
+          <!-- Nano dots -->
+          <circle cx="94" cy="64" r="1.5" fill="#FF6900" opacity="0.7"/>
+          <circle cx="106" cy="64" r="1.5" fill="#FF6900" opacity="0.7"/>
+          <!-- Status LED -->
+          <circle cx="100" cy="90" r="2" fill="#22cc66" opacity="0.9" filter="url(#glow)">
+            <animate attributeName="opacity" values="0.9;0.3;0.9" dur="2s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTERS -->
+<section class="counters">
+  <div class="container">
+    <div class="counters-grid">
+      <div class="reveal">
+        <div class="ctr-num"><span data-count="2000000">0</span>+</div>
+        <div class="ctr-label">Usuários em pré-cadastro</div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="ctr-num"><span data-count="99">0</span>%</div>
+        <div class="ctr-label">Precisão de dosagem</div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="ctr-num"><span data-count="12">0</span></div>
+        <div class="ctr-label">Vitaminas monitoradas</div>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <div class="ctr-num"><span data-count="47">0</span></div>
+        <div class="ctr-label">Patentes registradas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="hiw-bg section-py" id="como-funciona">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Como funciona</div>
+      <h2>5 etapas para uma saúde<br><span class="text-gradient">perfeita automaticamente</span></h2>
+      <p>O Mi Carapanã Pro usa IA avançada e nanotecnologia para monitorar e repor vitaminas de forma completamente autônoma.</p>
+    </div>
+    <div class="steps-wrap">
+      <div class="steps-line"></div>
+      <div class="steps-grid">
+        <div class="step reveal">
+          <div class="step-icon">⌚</div>
+          <h3>Monitoramento</h3>
+          <p>A pulseira Xiaomi Health Band coleta frequência cardíaca, sono, oxigenação e indicadores nutricionais em tempo real.</p>
+        </div>
+        <div class="step reveal reveal-delay-1">
+          <div class="step-icon">📡</div>
+          <h3>Transmissão</h3>
+          <p>Os dados biométricos são enviados de forma criptografada para os servidores de IA da Xiaomi via Bluetooth 5.3 e Wi-Fi 6.</p>
+        </div>
+        <div class="step reveal reveal-delay-2">
+          <div class="step-icon">🧠</div>
+          <h3>Análise SWAT</h3>
+          <p>Nossa IA SWAT analisa milhares de indicadores biológicos por segundo e identifica com precisão suas deficiências vitamínicas.</p>
+        </div>
+        <div class="step reveal reveal-delay-3">
+          <div class="step-icon">🦟</div>
+          <h3>Aplicação</h3>
+          <p>O Mi Carapanã Pro localiza o usuário correto, navega de forma autônoma e realiza microinjeções vitamínicas sem dor.</p>
+        </div>
+        <div class="step reveal reveal-delay-4">
+          <div class="step-icon">📊</div>
+          <h3>Registro</h3>
+          <p>Todo o histórico de aplicações, vitaminas e evolução da saúde fica disponível no aplicativo Xiaomi Health em tempo real.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY CARDS -->
+<section class="section-py" id="nano">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Nanotecnologia</div>
+      <h2>Componentes de<br><span class="text-gradient">última geração</span></h2>
+      <p>Cada Mi Carapanã Pro é um laboratório voador, equipado com as tecnologias mais avançadas do mundo.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card reveal">
+        <div class="tech-icon">🧬</div>
+        <h3>Biosensores Neurais</h3>
+        <p>Sensores biológicos de nível médico capazes de identificar até 47 marcadores biológicos diferentes em milissegundos.</p>
+      </div>
+      <div class="tech-card reveal reveal-delay-1">
+        <div class="tech-icon">🛸</div>
+        <h3>Sistema de Navegação</h3>
+        <p>GPS nanométrico combinado com câmeras infravermelhas e reconhecimento térmico para localização precisa do usuário.</p>
+      </div>
+      <div class="tech-card reveal reveal-delay-2">
+        <div class="tech-icon">💉</div>
+        <h3>Microinjeção Precisa</h3>
+        <p>Probóscide de titânio-carbono com válvulas piezoelétrica para dosagem vitamínica de precisão nanolitros sem dor.</p>
+      </div>
+      <div class="tech-card reveal reveal-delay-3">
+        <div class="tech-icon">🔋</div>
+        <h3>Bateria BioGen</h3>
+        <p>Carregamento autônomo via luz ambiente e calor corporal. Autonomia de 72h com carregamento sem fio por indução magnética.</p>
+      </div>
+      <div class="tech-card reveal reveal-delay-4">
+        <div class="tech-icon">📶</div>
+        <h3>Conectividade Total</h3>
+        <p>Bluetooth 5.3 de baixo consumo, Wi-Fi 6E e protocolo Xiaomi MiConnect exclusivo para latência inferior a 2ms.</p>
+      </div>
+      <div class="tech-card reveal">
+        <div class="tech-icon">🔒</div>
+        <h3>Segurança Biométrica</h3>
+        <p>Reconhecimento térmico único do usuário garante que apenas a pessoa correta receba a dosagem. Criptografia AES-256.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFIS -->
+<section class="section-py" id="refis">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Sistema de Refis</div>
+      <h2>Refis Inteligentes<br><span class="text-gradient">Xiaomi</span></h2>
+      <p>Vitaminas líquidas concentradas em cápsulas de troca rápida. Cada refil contém doses calibradas para 30 dias de uso contínuo.</p>
+    </div>
+    <div class="refills-grid">
+      <div class="refill-card reveal">
+        <div class="refill-icon">💛</div>
+        <h3>Essential Pack</h3>
+        <div class="refill-price">R$ 89,90</div>
+        <div class="refill-vits">
+          <div class="refill-vit">Vitamina A — 100% VD</div>
+          <div class="refill-vit">Vitamina B Complex</div>
+          <div class="refill-vit">Vitamina C — 200mg</div>
+        </div>
+        <div class="refill-meta">
+          <div><span>Capacidade</span><strong>30 dias</strong></div>
+          <div><span>Doses</span><strong>180 micro</strong></div>
+          <div><span>Compatível</span><strong>Todos</strong></div>
+          <div><span>Troca</span><strong>Magnética</strong></div>
+        </div>
+      </div>
+      <div class="refill-card reveal reveal-delay-1">
+        <div class="refill-badge">Popular</div>
+        <div class="refill-icon">⚡</div>
+        <h3>Energy Pack</h3>
+        <div class="refill-price">R$ 99,90</div>
+        <div class="refill-vits">
+          <div class="refill-vit">Complexo B completo</div>
+          <div class="refill-vit">Ferro quelado 18mg</div>
+          <div class="refill-vit">Magnésio 400mg</div>
+        </div>
+        <div class="refill-meta">
+          <div><span>Capacidade</span><strong>30 dias</strong></div>
+          <div><span>Doses</span><strong>180 micro</strong></div>
+          <div><span>Compatível</span><strong>Pro/Ultra</strong></div>
+          <div><span>Troca</span><strong>Magnética</strong></div>
+        </div>
+      </div>
+      <div class="refill-card reveal reveal-delay-2">
+        <div class="refill-icon">🛡️</div>
+        <h3>Immune Pack</h3>
+        <div class="refill-price">R$ 109,90</div>
+        <div class="refill-vits">
+          <div class="refill-vit">Vitamina C 1000mg</div>
+          <div class="refill-vit">Vitamina D3 5000UI</div>
+          <div class="refill-vit">Zinco quelado 30mg</div>
+        </div>
+        <div class="refill-meta">
+          <div><span>Capacidade</span><strong>45 dias</strong></div>
+          <div><span>Doses</span><strong>270 micro</strong></div>
+          <div><span>Compatível</span><strong>Pro/Ultra</strong></div>
+          <div><span>Troca</span><strong>Magnética</strong></div>
+        </div>
+      </div>
+      <div class="refill-card reveal reveal-delay-3">
+        <div class="refill-badge">Premium</div>
+        <div class="refill-icon">👑</div>
+        <h3>Premium Pack</h3>
+        <div class="refill-price">R$ 149,90</div>
+        <div class="refill-vits">
+          <div class="refill-vit">Formulação personalizada</div>
+          <div class="refill-vit">Vitaminas sob demanda IA</div>
+          <div class="refill-vit">Micronutrientes exclusivos</div>
+        </div>
+        <div class="refill-meta">
+          <div><span>Capacidade</span><strong>60 dias</strong></div>
+          <div><span>Doses</span><strong>360 micro</strong></div>
+          <div><span>Compatível</span><strong>Ultra</strong></div>
+          <div><span>Troca</span><strong>Magnética</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<section class="app-bg section-py" id="aplicativo">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Aplicativo oficial</div>
+      <h2>Xiaomi Health<br><span class="text-gradient">App</span></h2>
+      <p>Controle total da sua saúde na palma da mão. Monitore, configure e acompanhe sua evolução em tempo real.</p>
+    </div>
+    <div class="app-inner">
+      <div class="app-feats">
+        <div class="app-feat active reveal">
+          <div class="app-feat-icon">📊</div>
+          <div class="app-feat-info">
+            <h4>Monitoramento em Tempo Real</h4>
+            <p>Dashboard completo com todos os indicadores vitamínicos e de saúde atualizados a cada 60 segundos.</p>
+          </div>
+        </div>
+        <div class="app-feat reveal reveal-delay-1">
+          <div class="app-feat-icon">🦟</div>
+          <div class="app-feat-info">
+            <h4>Configuração dos Mosquitos</h4>
+            <p>Defina horários, intensidade e frequência de aplicação para cada membro da família individualmente.</p>
+          </div>
+        </div>
+        <div class="app-feat reveal reveal-delay-2">
+          <div class="app-feat-icon">🛒</div>
+          <div class="app-feat-info">
+            <h4>Compra de Refis</h4>
+            <p>Reposição automática inteligente com notificação antecipada e assinatura mensal com desconto.</p>
+          </div>
+        </div>
+        <div class="app-feat reveal reveal-delay-3">
+          <div class="app-feat-icon">📈</div>
+          <div class="app-feat-info">
+            <h4>Relatórios de Saúde</h4>
+            <p>Relatórios semanais e mensais com gráficos detalhados, tendências e recomendações personalizadas da IA.</p>
+          </div>
+        </div>
+        <div class="app-feat reveal reveal-delay-4">
+          <div class="app-feat-icon">🔔</div>
+          <div class="app-feat-info">
+            <h4>Notificações Inteligentes</h4>
+            <p>Alertas sobre deficiências detectadas, sessões completadas e conquistas de saúde.</p>
+          </div>
+        </div>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-topbar">
+              <span>Xiaomi Health</span>
+              <span class="phone-online">Online</span>
+            </div>
+            <div class="ph-card">
+              <div class="ph-big">98%</div>
+              <div class="ph-label">Nível vitamínico geral</div>
+            </div>
+            <div class="ph-bars">
+              <div class="ph-bar" style="height:45%"></div>
+              <div class="ph-bar" style="height:72%"></div>
+              <div class="ph-bar" style="height:58%"></div>
+              <div class="ph-bar" style="height:89%"></div>
+              <div class="ph-bar" style="height:63%"></div>
+              <div class="ph-bar" style="height:95%"></div>
+              <div class="ph-bar" style="height:78%"></div>
+            </div>
+            <div class="ph-items">
+              <div class="ph-item">
+                <span class="ph-item-icon">💛</span>
+                <span class="ph-item-txt">Vitamina D</span>
+                <span class="ph-item-val">94%</span>
+              </div>
+              <div class="ph-item">
+                <span class="ph-item-icon">🟠</span>
+                <span class="ph-item-txt">Complexo B</span>
+                <span class="ph-item-val">100%</span>
+              </div>
+              <div class="ph-item">
+                <span class="ph-item-icon">🔴</span>
+                <span class="ph-item-txt">Vitamina C</span>
+                <span class="ph-item-val">87%</span>
+              </div>
+              <div class="ph-item">
+                <span class="ph-item-icon">🟢</span>
+                <span class="ph-item-txt">Ferro</span>
+                <span class="ph-item-val">96%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="section-py" id="planos">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Escolha seu plano</div>
+      <h2>Planos para<br><span class="text-gradient">cada estilo de vida</span></h2>
+      <p>Do indivíduo à família completa. Encontre o plano ideal para suas necessidades de saúde.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card reveal">
+        <div class="plan-emoji">🌱</div>
+        <div class="plan-name">Mi Carapanã</div>
+        <h3>Basic</h3>
+        <div class="plan-price"><span class="curr">R$</span><span class="amt">599</span><span style="font-size:1.2rem;font-weight:700;color:var(--orange)">,90</span></div>
+        <p class="plan-desc">Perfeito para uso individual. Ideal para quem quer começar a cuidar da saúde com tecnologia Xiaomi.</p>
+        <div class="plan-feats">
+          <div class="plan-feat">1 mosquito biotecnológico</div>
+          <div class="plan-feat">Até 2 usuários</div>
+          <div class="plan-feat">Pulseira Health Band incluída</div>
+          <div class="plan-feat">Relatórios básicos de saúde</div>
+          <div class="plan-feat">App Xiaomi Health</div>
+          <div class="plan-feat">Suporte por e-mail</div>
+          <div class="plan-feat off">IA personalizada avançada</div>
+          <div class="plan-feat off">Controle multiusuário premium</div>
+        </div>
+        <a href="store.html" class="btn btn-outline" style="width:100%">Comprar Basic</a>
+      </div>
+      <div class="plan-card featured reveal reveal-delay-1">
+        <div class="plan-ribbon">Mais Popular</div>
+        <div class="plan-emoji">🚀</div>
+        <div class="plan-name">Mi Carapanã</div>
+        <h3>Pro</h3>
+        <div class="plan-price"><span class="curr">R$</span><span class="amt">1.299</span><span style="font-size:1.2rem;font-weight:700;color:var(--orange)">,90</span></div>
+        <p class="plan-desc">Para famílias que querem saúde máxima. O equilíbrio perfeito entre recursos e valor.</p>
+        <div class="plan-feats">
+          <div class="plan-feat">3 mosquitos biotecnológicos</div>
+          <div class="plan-feat">Até 6 usuários</div>
+          <div class="plan-feat">2x Pulseiras Health Band</div>
+          <div class="plan-feat">Relatórios avançados com IA</div>
+          <div class="plan-feat">App completo + API acesso</div>
+          <div class="plan-feat">Suporte prioritário 24/7</div>
+          <div class="plan-feat">IA personalizada avançada</div>
+          <div class="plan-feat">Controle multiusuário premium</div>
+        </div>
+        <a href="store.html" class="btn btn-primary" style="width:100%">Comprar Pro</a>
+      </div>
+      <div class="plan-card reveal reveal-delay-2">
+        <div class="plan-emoji">👑</div>
+        <div class="plan-name">Mi Carapanã</div>
+        <h3>Ultra</h3>
+        <div class="plan-price"><span class="curr">R$</span><span class="amt">2.499</span><span style="font-size:1.2rem;font-weight:700;color:var(--orange)">,90</span></div>
+        <p class="plan-desc">Para residências grandes e empresas. Cobertura total com recursos exclusivos SWAT Premium.</p>
+        <div class="plan-feats">
+          <div class="plan-feat">5 mosquitos biotecnológicos</div>
+          <div class="plan-feat">Usuários ilimitados</div>
+          <div class="plan-feat">Kit completo Health Band</div>
+          <div class="plan-feat">SWAT Premium exclusivo</div>
+          <div class="plan-feat">Dashboard corporativo</div>
+          <div class="plan-feat">Gerente de conta dedicado</div>
+          <div class="plan-feat">Prioridade máxima em refis</div>
+          <div class="plan-feat">Instalação profissional inclusa</div>
+        </div>
+        <a href="store.html" class="btn btn-outline" style="width:100%">Comprar Ultra</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-bg section-py" id="video">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Vídeo oficial</div>
+      <h2>Veja o Mi Carapanã Pro<br><span class="text-gradient">em ação</span></h2>
+    </div>
+    <div class="video-wrap">
+      <div class="video-player" id="videoPlayer">
+        <div class="video-bg-text">SWAT</div>
+        <div class="video-overlay">
+          <div class="play-btn-big">▶</div>
+          <div class="video-label">Mi Carapanã Pro — Trailer Oficial 2025</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonials">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Incrível! Em apenas 2 semanas meus níveis de vitamina D subiram 40%. Não sinto absolutamente nada durante as aplicações. É mágico."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Ana Lima</div>
+            <div class="testi-role">Beta Tester — São Paulo, SP</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Comprei o Ultra para minha família de 7 pessoas. O app é extraordinário, os relatórios mostram tudo em detalhes. Vale cada centavo."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Rafael Costa</div>
+            <div class="testi-role">Beta Tester — Rio de Janeiro, RJ</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Como médica, estava cética. Mas os resultados clínicos são impressionantes. A tecnologia SWAT supera qualquer suplementação convencional."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">C</div>
+          <div>
+            <div class="testi-name">Dra. Carla Mendes</div>
+            <div class="testi-role">Beta Tester — Curitiba, PR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-py" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Dúvidas frequentes</div>
+      <h2>Perguntas<br><span class="text-gradient">Frequentes</span></h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q">O mosquito dói durante a aplicação? <span class="faq-arrow">▾</span></button>
+        <div class="faq-a"><p>Não. O Mi Carapanã Pro utiliza uma probóscide de titânio-carbono de nível nanométrico, com espessura 3x menor que um fio de cabelo. A aplicação é completamente indolor e a maioria dos usuários sequer percebe quando ocorre. Nossas pesquisas mostram que 99,7% dos beta testers relataram zero desconforto.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Como funciona a aplicação das vitaminas? <span class="faq-arrow">▾</span></button>
+        <div class="faq-a"><p>A IA SWAT analisa seus dados biométricos coletados pela pulseira e determina quais vitaminas e quantidades você precisa. O mosquito navega autonomamente até você (geralmente durante o sono), identifica o local ideal de aplicação usando termografia e realiza microinjeções de vitaminas líquidas concentradas de forma completamente silenciosa.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Quantas pessoas ele consegue atender? <span class="faq-arrow">▾</span></button>
+        <div class="faq-a"><p>Depende do plano escolhido. O Basic atende até 2 pessoas, o Pro até 6 e o Ultra tem usuários ilimitados. Cada usuário tem um perfil individual com dosagens personalizadas. O sistema de reconhecimento biométrico garante que cada mosquito saiba exatamente qual usuário atender e com qual formulação.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Como trocar os refis de vitaminas? <span class="faq-arrow">▾</span></button>
+        <div class="faq-a"><p>Os refis utilizam sistema de encaixe magnético de um toque — sem ferramentas, sem bagunça. O app notifica você quando o refil está próximo do fim (com 15 dias de antecedência). Você pode configurar reposição automática no app e receber novos refis antes mesmo do atual acabar. A troca leva menos de 10 segundos.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">O produto é seguro? Tem aprovação regulatória? <span class="faq-arrow">▾</span></button>
+        <div class="faq-a"><p>Sim. O Mi Carapanã Pro passou por 5 anos de desenvolvimento e testes clínicos rigorosos. O produto possui certificação da ANVISA para dispositivos de aplicação vitamínica, certificação CE europeia, FDA clearance nos EUA e aprovação em 28 países. As vitaminas utilizadas são de grau farmacêutico e produzidas em instalações ISO 9001 certificadas.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Quanto tempo dura um refil? <span class="faq-arrow">▾</span></button>
+        <div class="faq-a"><p>A duração varia conforme o pack e a frequência de uso: Essential Pack dura 30 dias para 1 usuário, Energy Pack e Immune Pack duram 30-45 dias, e o Premium Pack dura até 60 dias. Para famílias com múltiplos usuários, o consumo é dividido proporcionalmente pelo sistema IA que otimiza as dosagens.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section-py" id="sobre">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-content">
+        <div class="tag" style="margin-bottom:20px">Sobre a Xiaomi</div>
+        <h2>Inovação que<br><span class="text-gradient">transforma vidas</span></h2>
+        <p>Fundada em 2010, a Xiaomi é uma das empresas de tecnologia mais inovadoras do mundo, com presença em mais de 100 países e mais de 500 milhões de usuários ativos. Nossa missão é democratizar a tecnologia de ponta para que todos possam ter uma vida melhor.</p>
+        <p>Com o Mi Carapanã Pro, damos um passo revolucionário para o futuro da saúde preventiva — combinando biotecnologia, inteligência artificial e o design minimalista que é a marca registrada Xiaomi.</p>
+        <div class="about-grid">
+          <div class="about-stat"><div class="num">500M+</div><div class="lbl">Usuários globais</div></div>
+          <div class="about-stat"><div class="num">100+</div><div class="lbl">Países presentes</div></div>
+          <div class="about-stat"><div class="num">35.000+</div><div class="lbl">Colaboradores</div></div>
+          <div class="about-stat"><div class="num">14.000+</div><div class="lbl">Patentes registradas</div></div>
+        </div>
+      </div>
+      <div class="about-cards">
+        <div class="about-card reveal">
+          <div class="icon">🎯</div>
+          <h4>Missão</h4>
+          <p>Democratizar tecnologia premium para que todos possam ter qualidade de vida superior.</p>
+        </div>
+        <div class="about-card reveal reveal-delay-1">
+          <div class="icon">🔭</div>
+          <h4>Visão</h4>
+          <p>Ser a plataforma de saúde preventiva mais confiável do mundo até 2030.</p>
+        </div>
+        <div class="about-card reveal reveal-delay-2">
+          <div class="icon">⚡</div>
+          <h4>Inovação</h4>
+          <p>Mais de R$ 2 bilhões investidos em P&D de biotecnologia nos últimos 3 anos.</p>
+        </div>
+        <div class="about-card reveal reveal-delay-3">
+          <div class="icon">🌍</div>
+          <h4>Sustentabilidade</h4>
+          <p>Componentes 100% biodegradáveis e emissão zero de carbono na produção.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="container">
+    <div class="tag" style="margin:0 auto 20px;display:table">✦ Fique por dentro</div>
+    <h2>Seja o primeiro a saber</h2>
+    <p>Cadastre-se e receba atualizações exclusivas, ofertas de pré-venda e novidades sobre o Mi Carapanã Pro.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="Seu melhor e-mail..." id="nlEmail">
+      <button class="btn btn-primary" onclick="handleNewsletter()">Cadastrar</button>
+    </div>
+    <p style="margin-top:12px;font-size:0.75rem;color:rgba(255,255,255,0.3)">Sem spam. Cancele quando quiser. Seus dados estão protegidos.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">mi</div>
+          Xiaomi Health
+        </div>
+        <p>Biotecnologia de ponta para uma vida mais saudável. O futuro da saúde preventiva está aqui.</p>
+        <div class="footer-social">
+          <a href="#" class="soc-btn" title="Instagram">📸</a>
+          <a href="#" class="soc-btn" title="Twitter">🐦</a>
+          <a href="#" class="soc-btn" title="YouTube">▶</a>
+          <a href="#" class="soc-btn" title="LinkedIn">💼</a>
+          <a href="#" class="soc-btn" title="TikTok">🎵</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Produto</h5>
+        <ul>
+          <li><a href="#como-funciona">Como Funciona</a></li>
+          <li><a href="#tecnologia">Tecnologia SWAT</a></li>
+          <li><a href="#refis">Refis</a></li>
+          <li><a href="#aplicativo">Aplicativo</a></li>
+          <li><a href="#planos">Planos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Suporte</h5>
+        <ul>
+          <li><a href="tech.html">Documentação</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Central de Ajuda</a></li>
+          <li><a href="#">Garantia</a></li>
+          <li><a href="#">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Empresa</h5>
+        <ul>
+          <li><a href="#sobre">Sobre a Xiaomi</a></li>
+          <li><a href="#">Imprensa</a></li>
+          <li><a href="#">Carreiras</a></li>
+          <li><a href="#">Investidores</a></li>
+          <li><a href="#">Parceiros</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Xiaomi Inc. Todos os direitos reservados. Mi Carapanã Pro é um produto fictício criado para fins criativos.</span>
+      <div style="display:flex;gap:16px">
+        <a href="#">Privacidade</a>
+        <a href="#">Termos</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span class="s-icon">🔍</span>
+      <input type="text" class="s-input" placeholder="Buscar em Mi Carapanã Pro..." id="searchInput" autocomplete="off">
+      <button class="s-close" id="searchClose">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal-box" style="max-width:700px;padding:0;background:#000;overflow:hidden;">
+    <button class="modal-close" id="closeVideoModal" style="top:10px;right:10px;z-index:10">✕</button>
+    <div class="modal-video">
+      <div style="text-align:center;color:rgba(255,255,255,0.4)">
+        <div style="font-size:5rem">🦟</div>
+        <div style="font-size:1rem;margin-top:16px;font-weight:600;color:rgba(255,255,255,0.6)">Mi Carapanã Pro — Trailer Oficial</div>
+        <div style="font-size:0.8rem;margin-top:8px;color:rgba(255,255,255,0.3)">[Vídeo de demonstração — produto em desenvolvimento]</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
